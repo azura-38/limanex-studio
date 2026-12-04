@@ -1,0 +1,5 @@
+Contact: mailto:limanexsoftware@outlook.com
+Expires: 2027-12-04T23:59:59.000Z
+Preferred-Languages: en, tr
+Canonical: https://limanexstudio.com/.well-known/security.txt
+Policy: https://limanexstudio.com/privacy

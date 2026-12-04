@@ -4,8 +4,8 @@
   "description": "Independent software studio building offline-first mobile apps and tactile spatial games.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#161513",
-  "theme_color": "#161513",
+  "background_color": "#F7F6F2",
+  "theme_color": "#F7F6F2",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
