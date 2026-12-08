@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meowoirs Terms of Service — LIMANEX</title>
-  <meta name="description" content="Terms of Service for Meowoirs (com.limanex.meowoirs) covering license, account-free local storage, liability cap, and governing law." />
+  <meta name="description" content="Terms of Service for Meowoirs (com.limanex.meowoirs) covering local-first storage, Meowoirs Premium subscriptions, auto-renewal, store billing, warranty disclaimers, and governing law." />
   <link rel="canonical" href="https://limanexstudio.com/terms/meowoirs" />
   <meta name="theme-color" content="#161513" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Limanex Studio" />
   <meta property="og:title" content="Meowoirs Terms of Service — LIMANEX" />
-  <meta property="og:description" content="Terms of Service for Meowoirs (com.limanex.meowoirs) covering license, account-free local storage, liability cap, and governing law." />
+  <meta property="og:description" content="Terms of Service for Meowoirs (com.limanex.meowoirs) covering local-first storage, Meowoirs Premium subscriptions, auto-renewal, store billing, warranty disclaimers, and governing law." />
   <meta property="og:url" content="https://limanexstudio.com/terms/meowoirs" />
   <meta property="og:image" content="https://limanexstudio.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Meowoirs Terms of Service — LIMANEX" />
-  <meta name="twitter:description" content="Terms of Service for Meowoirs (com.limanex.meowoirs) covering license, account-free local storage, liability cap, and governing law." />
+  <meta name="twitter:description" content="Terms of Service for Meowoirs (com.limanex.meowoirs) covering local-first storage, Meowoirs Premium subscriptions, auto-renewal, store billing, warranty disclaimers, and governing law." />
   <meta name="twitter:image" content="https://limanexstudio.com/og-image.png" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -129,76 +129,109 @@
               </div>
               <h1 class="page-title">Meowoirs Terms of Service</h1>
               <div class="legal-meta">
-                <span>Effective Date: September 7, 2026</span>
+                <span>Effective Date: 7 December 2026</span>
                 <span>·</span>
-                <span>Legal Version: 1.0</span>
+                <span>Last Updated: 7 December 2026</span>
                 <span>·</span>
-                <span>Operator: LIMANEX</span>
+                <span>Legal Version: 1.4</span>
+                <span>·</span>
+                <span>Publisher: Hakkı Burak Özkan (LIMANEX)</span>
               </div>
             </header>
 
             <div class="callout callout--warn">
               <div class="callout-title">Essential notice: not veterinary or medical advice</div>
-              <p class="callout-body">Meowoirs is a personal memory journal and emotional storytelling diary for cats. It is not a veterinary diagnostic service and never replaces professional veterinary care.</p>
+              <p class="callout-body">Meowoirs is strictly a local-first, personal cat memory and life-story journal. It is not a veterinary, medical, diagnostic, or emergency animal care service and never replaces a licensed veterinarian.</p>
             </div>
 
             <section class="legal-section">
-              <h2 class="legal-h2">1. Acceptance of Terms</h2>
-              <p class="legal-p">By installing or using Meowoirs (<code>com.limanex.meowoirs</code>), you agree to be bound by these Terms of Service between you and LIMANEX.</p>
+              <h2 class="legal-h2">1. Acceptance &amp; Publisher Identity</h2>
+              <p class="legal-p">These Terms of Service ("Terms") govern your use of the Meowoirs mobile application ("Application") on supported Android and iOS devices (<code>com.limanex.meowoirs</code>), published by Hakkı Burak Özkan, an independent individual developer operating under the LIMANEX studio/brand name ("Publisher", "we", "us"). LIMANEX is a studio/brand name only and not a registered company or corporate legal entity.</p>
+              <p class="legal-p">By downloading, installing, or accepting updated legal terms for Meowoirs, you agree to these Terms where legally permitted. If you do not agree, do not use the Application and uninstall or exit it.</p>
+            </section>
 
-              <h2 class="legal-h2">2. Eligibility</h2>
-              <p class="legal-p">You confirm that you meet the minimum legal age required to accept digital service terms in your jurisdiction (or possess parental/guardian consent).</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">2. About Meowoirs, Audience &amp; Eligibility</h2>
+              <p class="legal-p">Meowoirs is a local-first, personal cat memory and life-story journal. It is not a veterinary, medical, social networking, chat, or pet-management platform. Core features include local cat profiles, journal memories with local photo references/copies, mood reflections, "My Story" narrative summaries, and local app preferences.</p>
+              <p class="legal-p">Meowoirs is positioned as a general-audience, family-friendly cat journaling application and is not specifically designed for children under 13. The current Application does not implement in-app age verification, technical blocking of under-13 users, or an in-app parental consent system; minors should use the Application with parent or legal guardian supervision and consent where required by applicable law.</p>
+            </section>
 
-              <h2 class="legal-h2">3. Service Description</h2>
-              <p class="legal-p">Meowoirs provides an offline Android memory diary for creating home and street cat profiles, logging daily photo/text memories, and selecting personal mood reflections.</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">3. User Content, Local Storage &amp; Backup Responsibility</h2>
+              <ul class="legal-bullets">
+                <li><strong>Ownership:</strong> You retain full ownership of all notes, cat profiles, reflections, and photos you create or attach in Meowoirs ("User Content").</li>
+                <li><strong>Local-Only Journal Architecture:</strong> Meowoirs has no user accounts, logins, cloud synchronization, or remote journal database. Local records remain on your Device (<code>meowoirs_database.sqlite</code> managed via Drift, <code>meowoirs_photos</code>, <code>SharedPreferences</code>).</li>
+                <li><strong>Deletion Behavior:</strong> Deleting a memory removes its local SQLite record (and cleans up unreferenced app-private photo copies) without deleting the original photo from your device gallery or wiping physical storage sectors. Deleting a cat profile removes the cat record while preserving existing memories with the cat name recorded on each memory.</li>
+                <li><strong>Backups:</strong> On Android, Auto Backup and device-to-device data transfer are disabled (<code>allowBackup="false"</code>, <code>data_extraction_rules.xml</code>). On iOS, OS-level backups depend solely on your iOS device settings. You are solely responsible for maintaining independent backups of valued photos and notes; the Publisher cannot access or restore lost local data.</li>
+              </ul>
+            </section>
 
-              <h2 class="legal-h2">4. Account-Free Architecture</h2>
-              <p class="legal-p">The Application operates without user accounts, passwords, or registration workflows.</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">4. Acceptable Use, License &amp; Intellectual Property</h2>
+              <p class="legal-p">Hakkı Burak Özkan grants you a personal, revocable, non-exclusive, non-transferable license to use Meowoirs for personal, non-commercial journaling. You agree not to:</p>
+              <ul class="legal-bullets">
+                <li>Reverse engineer or decompile the Application, except where permitted by mandatory applicable law.</li>
+                <li>Tamper with mandatory legal consent gates, subscription entitlement checks, security controls, or advertising functionality, or generate invalid/automated ad traffic.</li>
+                <li>Use the Application for unlawful or abusive purposes.</li>
+              </ul>
+              <p class="legal-p">The Application's software code, UI design, icons, and the "Meowoirs" and "LIMANEX" names/marks belong to Hakkı Burak Özkan and applicable licensors.</p>
+            </section>
 
-              <h2 class="legal-h2">5. Local Storage and Absence of Cloud Hosting</h2>
-              <p class="legal-p">All journal entries and cat profiles live in local Room SQLite storage on your Android device. LIMANEX does not host, sync, or retain copies of your entries.</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">5. Meowoirs Premium Subscriptions, Trials &amp; Billing</h2>
+              <p class="legal-p">Core local journaling in Meowoirs is available free of charge (supported for free-tier users by consent-gated banner and occasional interstitial advertisements). You may optionally purchase a Meowoirs Premium auto-renewing subscription ("Premium") to unlock an ad-free experience.</p>
 
-              <h2 class="legal-h2">6. User Content and Backup Responsibility</h2>
-              <p class="legal-p">You retain full ownership and responsibility for your User Content and device backups. Uninstalling the Application or clearing device storage permanently erases local entries.</p>
+              <h3 class="legal-h3">5.1. Available Subscription Plans &amp; Reference Pricing</h3>
+              <ul class="legal-bullets">
+                <li><strong>Monthly Plan:</strong> Reference price USD $4.99 per month, billed every month where that reference price applies; includes a 3-day free trial only for eligible subscribers as determined by your app store.</li>
+                <li><strong>3 Months Plan:</strong> Reference price USD $13.50, billed every 3 months where that reference price applies; no free trial.</li>
+                <li><strong>6 Months Plan:</strong> Reference price USD $26.00, billed every 6 months where that reference price applies; no free trial.</li>
+                <li><strong>Localized Store Pricing:</strong> Actual prices, taxes, and currencies vary by country or region and are displayed to you in your local app store purchase sheet before you confirm any transaction.</li>
+              </ul>
 
-              <h2 class="legal-h2">7. Limited License to the Application</h2>
-              <p class="legal-p">LIMANEX grants you a revocable, non-exclusive, non-transferable, personal, non-commercial license to run Meowoirs on Android devices you own or control.</p>
+              <h3 class="legal-h3">5.2. Free Trial Eligibility</h3>
+              <ul class="legal-bullets">
+                <li>Free trial offers (including the 3-day trial on the Monthly plan) are available only when you are eligible under Google Play or Apple App Store promotional rules and are not guaranteed for every user or returning subscriber.</li>
+                <li>If a trial applies and is not canceled before it ends according to your app store's rules, the subscription automatically converts into a paid recurring subscription at the store-displayed price.</li>
+              </ul>
 
-              <h2 class="legal-h2">8. Acceptable Use and Prohibited Conduct</h2>
-              <p class="legal-p">You may not reverse engineer, decompile, tamper with security controls, automate ad click fraud, or distribute unlawful or modified builds of the Application.</p>
+              <h3 class="legal-h3">5.3. Payment Processing, Automatic Renewal &amp; Cancellation</h3>
+              <ul class="legal-bullets">
+                <li><strong>Store Billing:</strong> All payments and subscriptions are billed and processed exclusively by Google Play (or Apple App Store on supported iOS builds), supported by RevenueCat for entitlement synchronization. The Publisher does not process or store your payment card information.</li>
+                <li><strong>Automatic Renewal:</strong> Subscriptions renew automatically at the end of each billing cycle unless canceled in your Google Play or Apple App Store account settings in accordance with that store's cancellation rules prior to renewal.</li>
+                <li><strong>How to Cancel or Manage:</strong> You can manage or cancel a subscription anytime via your store account settings (or the "Manage Subscription" link in the app). Canceling stops future renewals; active Premium benefits continue until the end of the current paid period unless otherwise governed by store refund rules.</li>
+                <li><strong>Refunds:</strong> Any refund requests are governed exclusively by Google Play, Apple App Store, and mandatory consumer protection laws applicable in your jurisdiction.</li>
+              </ul>
 
-              <h2 class="legal-h2">9. Intellectual Property Rights</h2>
-              <p class="legal-p">Meowoirs trademarks, visual designs, source code, and documentation belong to LIMANEX. Photos and text authored by you remain yours.</p>
+              <h3 class="legal-h3">5.4. Purchase Restoration, Premium Entitlement &amp; Data Preservation</h3>
+              <ul class="legal-bullets">
+                <li><strong>Restoring Purchases:</strong> If you reinstall Meowoirs or switch devices using the same store account, you can tap "Restore Purchases" on the Premium screen to re-sync an active <code>premium</code> entitlement (internet connection required).</li>
+                <li><strong>Ad-Free Experience:</strong> While your <code>premium</code> entitlement is active, Meowoirs disables Google Mobile Ads initialization and does not display banner or interstitial advertisements. Future Premium features, if and when released in later app updates, are subject to change and separate availability notices.</li>
+                <li><strong>Subscription Expiration:</strong> If your Premium subscription expires or is canceled, your locally saved cat profiles, memories, notes, and photos remain untouched on your Device; standard consent-gated free-tier ads resume.</li>
+              </ul>
+            </section>
 
-              <h2 class="legal-h2">10. Advertising and Third-Party Services</h2>
-              <p class="legal-p">The free version uses Google AdMob and Google User Messaging Platform (UMP) SDK for consent-managed ads, plus Firebase Crashlytics for crash diagnostics.</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">6. Advertising, Third-Party Services &amp; External Links</h2>
+              <p class="legal-p">Meowoirs integrates RevenueCat (for subscription status), Google Play Billing / Apple In-App Purchase, Google Mobile Ads (AdMob) for free-tier users, Google User Messaging Platform (UMP), and Firebase Crashlytics / Installations (Release-only after legal consent) as detailed in the <a href="/privacy/meowoirs">Meowoirs Privacy Policy</a> and <code>THIRD_PARTY_SERVICES.txt</code> inside the Application. Meowoirs may also show optional links to <a href="/">https://limanexstudio.com</a> and other LIMANEX apps (such as <a href="/apps/vitacase">VitaCase</a>). Third-party app stores, advertisements, and external websites are governed by their own terms and policies, and the Publisher is not responsible for third-party content or store outages.</p>
+            </section>
 
-              <h2 class="legal-h2">11. Absolute Disclaimer: No Medical or Veterinary Advice</h2>
-              <p class="legal-p">Meowoirs does not diagnose, treat, or monitor animal health conditions. Read the full <a href="/disclaimer/meowoirs">Meowoirs Legal and Veterinary Health Disclaimer</a>.</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">7. No Veterinary or Medical Advice</h2>
+              <p class="legal-p">Meowoirs is strictly a memory journal and is NOT a veterinary, medical, diagnostic, or emergency animal care service. Never rely on journal notes or mood tags to assess feline health; always consult a licensed veterinarian for any medical concern. Please also review the <a href="/disclaimer/meowoirs">Meowoirs Legal &amp; Veterinary Health Disclaimer</a>.</p>
+            </section>
 
-              <h2 class="legal-h2">12. Availability, Updates and Changes</h2>
-              <p class="legal-p">LIMANEX may update, modify, or discontinue features or releases of Meowoirs at any time.</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">8. Service Availability, Termination, Warranties &amp; Liability</h2>
+              <p class="legal-p">The Publisher does not guarantee uninterrupted availability of third-party online services (including app store billing servers, RevenueCat, UMP, or AdMob). Local core journaling functions remain usable offline on your Device. The Publisher may update, modify, or discontinue features of the Application at any time via Google Play or Apple App Store and may require re-acceptance of updated legal terms before continued use when material changes occur. You may stop using the Application at any time by uninstalling it (and canceling any active store subscription in your store account settings).</p>
+              <p class="legal-p"><strong>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APPLICATION IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS WITHOUT WARRANTIES OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY.</strong></p>
+              <p class="legal-p">To the maximum extent permitted by applicable law, the Publisher shall not be liable for indirect, incidental, consequential, or punitive damages, or loss of local data arising from your use of or inability to use the Application. Nothing in these Terms limits or excludes any mandatory statutory consumer protection rights or liabilities that cannot lawfully be excluded or limited under applicable law (including liability under mandatory laws of the Republic of Türkiye for intentional misconduct, gross negligence, fraud, death, or personal injury).</p>
+            </section>
 
-              <h2 class="legal-h2">13. Disclaimer of Warranties</h2>
-              <p class="legal-p">The Application is provided on an "AS IS" and "AS AVAILABLE" basis without express or implied warranties, while preserving non-waivable statutory consumer protections.</p>
-
-              <h2 class="legal-h2">14. Limitation of Liability</h2>
-              <p class="legal-p">To the maximum extent permitted by applicable law, LIMANEX's aggregate liability arising out of or relating to the Application shall not exceed <strong>USD 100</strong>, subject to mandatory statutory exceptions that cannot be limited by law.</p>
-
-              <h2 class="legal-h2">15. Indemnification</h2>
-              <p class="legal-p">You agree to indemnify LIMANEX from third-party claims arising out of your misuse of the Application or violation of these Terms.</p>
-
-              <h2 class="legal-h2">16. Governing Law and Jurisdiction</h2>
-              <p class="legal-p">These Terms are governed by the laws of the Republic of Türkiye, and disputes fall under the competent Courts and Enforcement Offices of the Republic of Türkiye, subject to mandatory statutory consumer forum rights.</p>
-
-              <h2 class="legal-h2">17. Severability and Entire Agreement</h2>
-              <p class="legal-p">If any provision is found unenforceable, remaining clauses continue in full effect. Together with the Privacy Policy and Veterinary Disclaimer, these Terms constitute the entire agreement for Meowoirs.</p>
-
-              <h2 class="legal-h2">18. Changes to Terms</h2>
-              <p class="legal-p">Updated Terms are published at <code>/terms/meowoirs</code> with a revised Effective Date.</p>
-
-              <h2 class="legal-h2">19. Contact Information</h2>
-              <p class="legal-p">LIMANEX, Republic of Türkiye · Email: <a href="mailto:limanexsoftware@outlook.com">limanexsoftware@outlook.com</a>.</p>
+            <section class="legal-section">
+              <h2 class="legal-h2">9. Governing Law, Severability &amp; Contact</h2>
+              <p class="legal-p">These Terms are governed by the laws of the Republic of Türkiye, without displacing mandatory consumer protections or mandatory local dispute-resolution forums applicable in your jurisdiction of residence. If any provision is held unenforceable, the remaining provisions stay in effect. Together with the Privacy Policy, Legal Disclaimer, Third-Party Services disclosure, and applicable KVKK notice, these Terms form the agreement regarding Meowoirs.</p>
+              <p class="legal-p"><strong>Legal Publisher:</strong> Hakkı Burak Özkan (Independent Individual Developer) · <strong>Brand / Studio Name:</strong> LIMANEX · <strong>Country:</strong> Türkiye · <strong>Email:</strong> <a href="mailto:limanexsoftware@outlook.com">limanexsoftware@outlook.com</a> · <strong>Website:</strong> <a href="/">https://limanexstudio.com</a> · <strong>Public Terms of Service:</strong> <a href="/terms/meowoirs">https://limanexstudio.com/terms/meowoirs</a></p>
             </section>
           </article>
         </div>

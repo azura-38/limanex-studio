@@ -98,7 +98,7 @@ export function LegalCenterPage() {
                           </Text>
                         </VStack>
                       </HStack>
-                      <Badge variant="neutral" label="v1.0 · Sep 2026" />
+                      <Badge variant="neutral" label="v1.4 · Dec 2026" />
                     </HStack>
 
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
