@@ -18,6 +18,7 @@ const vercelRewrites: Record<string, string> = {
   '/apps/meowoirs/privacy': '/privacy/meowoirs.html',
   '/apps/meowoirs/terms': '/terms/meowoirs.html',
   '/apps/meowoirs/disclaimer': '/disclaimer/meowoirs.html',
+  '/apps/meowoirs/kvkk': '/kvkk/meowoirs.html',
 };
 
 function cleanUrlsPreviewPlugin(): Plugin {

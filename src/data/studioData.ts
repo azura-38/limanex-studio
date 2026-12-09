@@ -170,6 +170,8 @@ export const LEGAL_LINKS = [
   { label: 'Cookie notice', href: '/cookies' },
   { label: 'Meowoirs privacy', href: '/privacy/meowoirs' },
   { label: 'Meowoirs terms', href: '/terms/meowoirs' },
+  { label: 'Meowoirs disclaimer', href: '/disclaimer/meowoirs' },
+  { label: 'Meowoirs KVKK (TR)', href: '/kvkk/meowoirs' },
   { label: 'VitaCase terms and privacy', href: '/privacy/vitacase' },
   { label: 'Data deletion', href: '/delete-account' },
   { label: 'Support', href: '/support' },

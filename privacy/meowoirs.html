@@ -107,6 +107,7 @@
                 <li><a href="/privacy/meowoirs" class="toc-link" aria-current="true">Privacy Policy</a></li>
                 <li><a href="/terms/meowoirs" class="toc-link">Terms of Service</a></li>
                 <li><a href="/disclaimer/meowoirs" class="toc-link">Veterinary Disclaimer</a></li>
+                <li><a href="/kvkk/meowoirs" class="toc-link">KVKK Aydınlatma Metni (TR)</a></li>
               </ul>
             </div>
 
@@ -130,11 +131,11 @@
               </div>
               <h1 class="page-title">Meowoirs Privacy Policy</h1>
               <div class="legal-meta">
-                <span>Effective Date: 7 December 2026</span>
+                <span>Effective Date: 8 December 2026</span>
                 <span>·</span>
-                <span>Last Updated: 7 December 2026</span>
+                <span>Last Updated: 8 December 2026</span>
                 <span>·</span>
-                <span>Legal Version: 1.4</span>
+                <span>Legal Version: 1.5</span>
                 <span>·</span>
                 <span>Publisher: Hakkı Burak Özkan (LIMANEX)</span>
               </div>
@@ -145,7 +146,7 @@
               <p class="callout-body">Cat profiles, memories, journal notes, mood selections, preferences, and local photo copies/references remain strictly on your device and are never uploaded to publisher servers, Firebase, Google AdMob, or RevenueCat. Integrated external SDKs handle only optional Premium subscriptions, free-tier advertising/consent, and Release-mode technical diagnostics when enabled.</p>
             </div>
 
-            <p class="legal-p"><em>Note: This consolidated Privacy Policy incorporates Meowoirs' Data Deletion &amp; Retention, Third-Party Services, and Advertising &amp; Consent disclosures. For detailed per-provider SDK disclosures, see <code>THIRD_PARTY_SERVICES.txt</code> inside the Application. For Turkish disclosures under Law No. 6698, see <code>KVKK_AYDINLATMA_METNI_TR.txt</code> inside the Application.</em></p>
+            <p class="legal-p"><em>Note: This consolidated Privacy Policy incorporates Meowoirs' Data Deletion &amp; Retention, Third-Party Services, and Advertising &amp; Consent disclosures. For detailed per-provider SDK disclosures, see <code>THIRD_PARTY_SERVICES.txt</code> inside the Application. For Turkish disclosures under Law No. 6698, see <code>KVKK_AYDINLATMA_METNI_TR.txt</code> inside the Application or at <a href="/kvkk/meowoirs">https://limanexstudio.com/kvkk/meowoirs</a>.</em></p>
 
             <section class="legal-section">
               <h2 class="legal-h2">1. Introduction &amp; Architectural Principle</h2>
@@ -164,7 +165,7 @@
               <ul class="legal-bullets">
                 <li><strong>Cat Profiles (SQLite / Drift):</strong> Cat identifier, cat name, classification (<code>HOME</code> or <code>STREET</code>), optional local photo reference (<code>photoUri</code>), optional profile note, and creation timestamp.</li>
                 <li><strong>Memories / Journal Entries (SQLite / Drift):</strong> Memory identifier, associated cat identifier, cat name snapshot, journal note text, optional local photo reference (<code>photoUri</code>), cat mood selection, user mood reflection, and creation timestamp.</li>
-                <li><strong>App Preferences, Ad Pacing &amp; Legal Consent Records (<code>SharedPreferences</code>):</strong> User nickname, selected avatar identifier, favorite cat identifier, theme mode preference, interface language code, and memories view mode preference; local integer launch counters (<code>key_launch_count</code>, <code>key_current_threshold</code>, <code>key_total_launches</code>) kept strictly on-device to pace interstitial advertisements for free-tier users on a 5-to-7 launch cycle (never shown on launches 1–4); onboarding completion flag, active versioned legal consent acceptance records (accepted Privacy Policy version, Terms of Service version, overall legal consent version, and UTC acceptance timestamp), and locally stored prior accepted-version history (<code>legal_consent_history</code>).</li>
+                <li><strong>App Preferences, Ad Pacing &amp; Legal Consent Records (<code>SharedPreferences</code>):</strong> User nickname, selected avatar identifier, favorite cat identifier, theme mode preference, interface language code, and memories view mode preference; local integer launch counters (<code>key_launch_count</code>, <code>key_current_threshold</code>, <code>key_total_launches</code>) kept strictly on-device to pace interstitial advertisements for free-tier users on a 5-to-7 launch cycle (never shown on launches 1–4); optional diagnostics preference flag (<code>diagnostics_consent_enabled</code>), stored independently from mandatory legal consent and defaulting to <code>false</code> for all fresh and upgraded installations; onboarding completion flag, active versioned legal consent acceptance records (accepted Privacy Policy version, Terms of Service version, overall legal consent version, and UTC acceptance timestamp), and locally stored prior accepted-version history (<code>legal_consent_history</code>).</li>
               </ul>
             </section>
 
@@ -233,7 +234,7 @@
               <h3 class="legal-h3">A. RevenueCat &amp; App Store Billing (Google Play Billing / Apple In-App Purchase)</h3>
               <ul class="legal-bullets">
                 <li><strong>Purpose:</strong> Manages optional Meowoirs Premium subscription offerings (<code>default</code> offering), purchase and restore requests, and verification of your <code>premium</code> entitlement state so Premium subscribers receive an ad-free experience.</li>
-                <li><strong>Data Processed:</strong> Technical app-scoped RevenueCat customer/transaction metadata, platform and app version metadata, and store purchase receipt/entitlement status provided via Google Play Billing (or Apple App Store on supported iOS builds). RevenueCat does not receive your cat profiles, journal entries, or photos, and Meowoirs never collects or stores your payment card details.</li>
+                <li><strong>Data Processed:</strong> Technical app-scoped RevenueCat customer/user identifier, transaction metadata, platform and app version metadata, and store purchase receipt/entitlement status provided via Google Play Billing (or Apple App Store on supported iOS builds). RevenueCat does not receive your cat profiles, journal entries, or photos, and Meowoirs never collects or stores your payment card details. No guarantee of legal anonymity is claimed for technical customer identifiers, whose classification as personal or pseudonymous data under applicable privacy laws remains subject to legal review.</li>
                 <li><strong>Initialization &amp; Consent Gate:</strong> Initialized only after required legal acceptance in Meowoirs. When RevenueCat resolves <code>premium</code> as active, <code>AdManager</code> suppresses advertising SDK initialization and all ad requests.</li>
               </ul>
 
@@ -252,9 +253,10 @@
 
               <h3 class="legal-h3">D. Firebase Crashlytics &amp; Firebase Installations</h3>
               <ul class="legal-bullets">
-                <li>Native automatic Crashlytics collection is disabled by default on both Android and iOS (<code>firebase_crashlytics_collection_enabled = false</code> / <code>FirebaseCrashlyticsCollectionEnabled = false</code>) and activates at runtime strictly in production Release builds after required legal acceptance.</li>
-                <li>Processes crash reports and sanitized non-fatal technical diagnostics (<code>SanitizedCrashException</code> / <code>LocalDatabaseException</code>, which strip raw messages, file paths, and SQL parameters), along with Firebase Installations technical identifiers, stack traces, OS version, device model, and application version.</li>
-                <li>Cat names, journal notes, mood selections, and photo references are intentionally excluded from Crashlytics payloads.</li>
+                <li><strong>Native Controls &amp; Consent Gate:</strong> On Android, automatic <code>FirebaseInitProvider</code> startup is disabled in the app manifest alongside <code>firebase_data_collection_default_enabled = false</code> and <code>firebase_crashlytics_collection_enabled = false</code> (and <code>FirebaseCrashlyticsCollectionEnabled = false</code> on iOS). Crashlytics is managed separately from global Firebase automatic collection and activates at runtime strictly in production Release builds ONLY when BOTH required Legal Version <code>1.5</code> acceptance AND the separate optional diagnostics toggle (<code>diagnostics_consent_enabled == true</code>, defaulting to <code>false</code> and independent from mandatory legal acceptance) are enabled.</li>
+                <li><strong>Revocation &amp; In-App Control:</strong> You can enable or disable optional technical error and crash reporting at any time in Onboarding, Legal Gate, or Settings &rarr; Diagnostics &amp; Crash Reports. When turned off in-app, Meowoirs immediately halts new app-level error forwarding, restores prior Flutter error handlers, and—if Firebase was already initialized during the active session—calls <code>setCrashlyticsCollectionEnabled(false)</code> and <code>deleteUnsentReports()</code>. An already initialized <code>FirebaseApp</code> cannot be torn down mid-process, and live physical-device network/in-flight cancellation behavior is not claimed as verified until measured on hardware.</li>
+                <li><strong>Data Processed &amp; Non-Anonymity Caveat:</strong> Processes crash reports and sanitized non-fatal technical diagnostics (<code>SanitizedCrashException</code> / <code>LocalDatabaseException</code>, which strip raw messages, file paths, and SQL parameters), along with Firebase Installation ID (FID), stack traces, OS version, device model, and application version. FID is a technical installation identifier and is NOT guaranteed to be legally anonymous data; its classification remains subject to legal review.</li>
+                <li><strong>Strict Local Content Exclusion:</strong> Cat names, journal notes, mood selections, and photo references are intentionally excluded from Crashlytics payloads.</li>
               </ul>
 
               <h3 class="legal-h3">E. Voluntarily Sent Support &amp; Bug-Report Emails</h3>
@@ -279,7 +281,7 @@
                 <li><strong>Optional Premium Ad-Free Experience:</strong> Purchasing an optional auto-renewing Meowoirs Premium subscription removes banner and interstitial ads while the <code>premium</code> entitlement remains active.</li>
                 <li><strong>Free-Tier Display &amp; Pacing Rules:</strong> For free-tier users, banner ads appear on designated browsing views (hidden on onboarding, forms, Settings, Paywall, and legal consent screens). Interstitial ads are paced strictly on-device via local 5-to-7 launch counters in <code>SharedPreferences</code> (never shown on launches 1–4) and shown only on safe browsing routes. Rewarded video ads are not used.</li>
                 <li><strong>Offline Availability vs. Connectivity:</strong> Core local journaling (viewing/creating/editing cat profiles, memories, moods, and locally stored photos) remains usable offline. An internet connection is required to load store offerings, purchase or restore Premium subscriptions, update UMP privacy consent, display free-tier ads, or upload Release-mode Crashlytics diagnostics. If RevenueCat cannot verify entitlement at startup due to lack of connectivity, Meowoirs stays fail-closed (no ads) until connectivity and status verification succeed.</li>
-                <li><strong>In-App UMP Privacy Options:</strong> Where Privacy Options are required for your region/session, you can review or change ad consent choices from the Privacy Policy viewer (accessible via Settings → Privacy Policy).</li>
+                <li><strong>In-App UMP Privacy &amp; Diagnostics Options:</strong> Where Privacy Options are required for your region/session, you can review or change ad consent choices from the Privacy Policy viewer (accessible via Settings → Privacy Policy). You can also independently enable or disable optional technical error and crash reporting at any time in Settings → Diagnostics &amp; Crash Reports (default <code>false</code>).</li>
                 <li><strong>Device System Controls:</strong> You may reset or limit advertising identifiers in Android Settings (Google → Ads) or manage Apple Advertising controls in iOS Settings.</li>
               </ul>
             </section>
@@ -298,10 +300,11 @@
             <section class="legal-section">
               <h2 class="legal-h2">9. International Data Processing, KVKK &amp; Applicable Rights</h2>
               <p class="legal-p">Local journal records remain stored on your physical Device. However, integrated external services (RevenueCat, Google Play / Apple App Store billing, Google AdMob, Google UMP, Firebase Crashlytics, and Firebase Installations) may process technical, subscription, diagnostic, or advertising-related data on servers located outside Türkiye and outside your country of residence.</p>
-              <p class="legal-p">No blanket international data transfer certification, pre-completed standard contractual transfer verification, or independent regulatory audit is claimed at this stage; cross-border transfer mechanisms and applicable protections under Turkish Law No. 6698 (KVKK), EU/UK GDPR, or other regional laws require ongoing legal review and assessment alongside each provider's service terms. For disclosures prepared specifically for Türkiye under KVKK, please also refer to <code>KVKK_AYDINLATMA_METNI_TR.txt</code> available inside the Application.</p>
+              <p class="legal-p">No blanket international data transfer certification, pre-completed standard contractual transfer verification, fixed provider retention schedule, or independent regulatory audit is claimed at this stage; cross-border transfer mechanisms, provider retention periods, legal bases under Turkish Law No. 6698 (KVKK), and the legal classification of Firebase Installation ID (FID) and RevenueCat technical customer identifiers under KVKK, EU/UK GDPR, or other regional laws require ongoing legal review and assessment alongside each provider's service terms. For disclosures prepared specifically for Türkiye under KVKK, please also refer to <code>KVKK_AYDINLATMA_METNI_TR.txt</code> inside the Application or at <a href="/kvkk/meowoirs">https://limanexstudio.com/kvkk/meowoirs</a>. For the Legal &amp; Veterinary Disclaimer, see <a href="/disclaimer/meowoirs">https://limanexstudio.com/disclaimer/meowoirs</a>.</p>
               <p class="legal-p">Depending on applicable law, you may:</p>
               <ul class="legal-bullets">
                 <li>View, edit, and delete local journal entries directly inside Meowoirs on your Device.</li>
+                <li>Toggle optional technical error and crash reporting (<code>diagnostics_consent_enabled</code>) anytime via Settings → Diagnostics &amp; Crash Reports.</li>
                 <li>Manage UMP privacy options in-app (when required) and OS advertising controls in device settings.</li>
                 <li>Manage or cancel active subscriptions directly via your Google Play or Apple App Store account settings.</li>
                 <li>Contact <a href="mailto:limanexsoftware@outlook.com">limanexsoftware@outlook.com</a> for privacy inquiries or support-email deletion requests.</li>
@@ -354,6 +357,8 @@
             <li><a href="/privacy" class="footer-link">Legal center</a></li>
             <li><a href="/privacy/meowoirs" class="footer-link">Meowoirs privacy</a></li>
             <li><a href="/terms/meowoirs" class="footer-link">Meowoirs terms</a></li>
+            <li><a href="/disclaimer/meowoirs" class="footer-link">Meowoirs disclaimer</a></li>
+            <li><a href="/kvkk/meowoirs" class="footer-link">Meowoirs KVKK (TR)</a></li>
             <li><a href="/privacy/vitacase" class="footer-link">VitaCase terms and privacy</a></li>
             <li><a href="/delete-account" class="footer-link">Data deletion</a></li>
             <li><a href="mailto:limanexsoftware@outlook.com" class="footer-link">Support</a></li>

@@ -24,7 +24,7 @@ function copyDirRecursive(srcDir, destDir) {
 // 1. Copy self-hosted media assets into dist/assets/
 copyDirRecursive(path.join(root, 'assets'), path.join(distDir, 'assets'));
 
-// 2. Copy the 6 verbatim legal HTML pages untouched
+// 2. Copy the 7 verbatim legal HTML pages untouched
 const verbatimLegalFiles = [
   'privacy/vitacase.html',
   'privacy/meowoirs.html',
@@ -32,6 +32,7 @@ const verbatimLegalFiles = [
   'terms/meowoirs.html',
   'disclaimer/vitacase.html',
   'disclaimer/meowoirs.html',
+  'kvkk/meowoirs.html',
 ];
 
 for (const rel of verbatimLegalFiles) {

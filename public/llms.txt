@@ -13,7 +13,7 @@
 - **VitaCase**: Personal encrypted medical vault for Android (`com.limanex.vitacase`). Stores blood test PDFs, lab reports, and prescriptions locally with AES-256-GCM hardware-backed Android Keystore encryption — no OCR parsing, no diagnosis, and no cloud account. Includes daily medication reminders and a saved doctors page.
   - Showcase: https://limanexstudio.com/apps/vitacase
   - Google Play: https://play.google.com/store/apps/details?id=com.limanex.vitacase
-- **Meowoirs**: Offline-first cat memory journal and relationship diary for Android (`com.limanex.meowoirs`). Supports separate profiles for home and street cats, daily photo notes via Android Photo Picker, and dual mood reflections in local Room SQLite.
+- **Meowoirs**: Offline-first cat memory journal and relationship diary for Android (`com.limanex.meowoirs`). Supports separate profiles for home and street cats, daily photo notes via Android Photo Picker, and dual mood reflections in local Flutter Drift SQLite.
   - Showcase: https://limanexstudio.com/apps/meowoirs
   - Google Play: https://play.google.com/store/apps/details?id=com.limanex.meowoirs
 - **Block Dimension**: Upcoming spatial 3D puzzle game targeting steady 60 fps native mobile performance.

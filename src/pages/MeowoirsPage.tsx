@@ -268,6 +268,10 @@ export function MeowoirsPage() {
                     <span>Veterinary Disclaimer</span>
                     <ChevronRight size={16} aria-hidden="true" />
                   </a>
+                  <a href="/kvkk/meowoirs" className="legal-doc-link-row">
+                    <span>KVKK Aydınlatma Metni (Türkçe / TR)</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
                 </VStack>
               </VStack>
             </Card>
