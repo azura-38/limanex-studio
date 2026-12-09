@@ -90,7 +90,7 @@ export function HomePage() {
                           Milo · Home profile
                         </Text>
                       </HStack>
-                      <Badge variant="info" label="Offline SQLite" />
+                      <Badge variant="info" label="Offline on-device" />
                     </HStack>
 
                     <div className="photo-frame photo-frame--zoomable" style={{ aspectRatio: '16 / 9' }}>
@@ -204,7 +204,7 @@ export function HomePage() {
                 <p className="lead-copy">
                   Meowoirs is a quiet relationship diary built for indoor companions and
                   neighborhood street cats. Capture daily photos through Android Photo Picker and
-                  log dual mood reflections offline in local Room SQLite.
+                  log dual mood reflections privately in local on-device storage.
                 </p>
               </VStack>
 

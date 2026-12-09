@@ -112,13 +112,13 @@ export function AppsPage() {
                     <Text type="body" as="p" color="secondary" style={{ margin: 0 }}>
                       A quiet memory journal designed exclusively for cats and the people who care
                       for them. Organize home and street cat profiles, photo milestones, and dual
-                      mood logs offline in local Room SQLite.
+                      mood logs privately in local on-device storage.
                     </Text>
 
                     <HStack gap={2} wrap="wrap">
                       <Badge variant="neutral" label="Home & street profiles" />
                       <Badge variant="neutral" label="Dual moods" />
-                      <Badge variant="info" label="Offline SQLite" />
+                      <Badge variant="info" label="Offline on-device" />
                     </HStack>
                   </VStack>
 

@@ -24,7 +24,7 @@ function copyDirRecursive(srcDir, destDir) {
 // 1. Copy self-hosted media assets into dist/assets/
 copyDirRecursive(path.join(root, 'assets'), path.join(distDir, 'assets'));
 
-// 2. Copy the 7 verbatim legal HTML pages untouched
+// 2. Copy the 8 verbatim legal HTML pages untouched
 const verbatimLegalFiles = [
   'privacy/vitacase.html',
   'privacy/meowoirs.html',
@@ -33,6 +33,7 @@ const verbatimLegalFiles = [
   'disclaimer/vitacase.html',
   'disclaimer/meowoirs.html',
   'kvkk/meowoirs.html',
+  'gdpr/meowoirs.html',
 ];
 
 for (const rel of verbatimLegalFiles) {
@@ -98,4 +99,82 @@ if (missing.length > 0) {
   throw new Error(`Postbuild verification failed. Missing in dist/: ${missing.join(', ')}`);
 }
 
-console.log(`Postbuild verified ${requiredOutputs.length} required outputs in dist/.`);
+// 5. Automated validation of Meowoirs legal pages, sitemap coverage, internal routes, and responsive tables
+const meowoirsLegalRoutes = [
+  '/privacy/meowoirs',
+  '/gdpr/meowoirs',
+  '/kvkk/meowoirs',
+  '/terms/meowoirs',
+  '/disclaimer/meowoirs',
+];
+
+const bannedTechnicalPatterns = [
+  /\.txt\b/i,
+  /SharedPreferences/,
+  /FirebaseInitProvider/,
+  /diagnostics_consent_enabled/,
+  /legal_consent_history/,
+  /meowoirs_database/,
+  /meowoirs_photos/,
+  /data_extraction_rules/,
+  /allowBackup/,
+  /fullBackupContent/,
+  /SanitizedCrashException/,
+  /LocalDatabaseException/,
+  /key_launch_count/,
+  /key_current_threshold/,
+  /key_total_launches/,
+  /purchases_flutter/,
+  /canRequestAds/,
+  /setCrashlyticsCollectionEnabled/,
+  /deleteUnsentReports/,
+  /firebase_data_collection_default_enabled/,
+  /firebase_crashlytics_collection_enabled/,
+  /FirebaseCrashlyticsCollectionEnabled/,
+  /NSUserTrackingUsageDescription/,
+  /NSPrivacyTracking/,
+  /NSPhotoLibraryUsageDescription/,
+  /requestConsentInfoUpdate/,
+];
+
+for (const route of meowoirsLegalRoutes) {
+  const htmlPath = path.join(distDir, `${route.slice(1)}.html`);
+  const html = fs.readFileSync(htmlPath, 'utf8');
+
+  for (const pattern of bannedTechnicalPatterns) {
+    if (pattern.test(html)) {
+      throw new Error(`Banned technical identifier matched (${pattern}) in dist${route}.html`);
+    }
+  }
+
+  for (const targetRoute of meowoirsLegalRoutes) {
+    if (!html.includes(`href="${targetRoute}"`)) {
+      throw new Error(`Missing internal legal link ${targetRoute} inside dist${route}.html`);
+    }
+    const targetFile = path.join(distDir, `${targetRoute.slice(1)}.html`);
+    if (!fs.existsSync(targetFile)) {
+      throw new Error(`Resolved target missing for ${targetRoute}: ${targetFile}`);
+    }
+  }
+}
+
+const sitemapXml = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
+for (const route of meowoirsLegalRoutes) {
+  const fullLoc = `<loc>https://limanexstudio.com${route}</loc>`;
+  if (!sitemapXml.includes(fullLoc)) {
+    throw new Error(`dist/sitemap.xml missing ${fullLoc}`);
+  }
+}
+
+for (const tablePage of ['kvkk/meowoirs.html', 'gdpr/meowoirs.html']) {
+  const html = fs.readFileSync(path.join(distDir, ...tablePage.split('/')), 'utf8');
+  if (!html.includes('class="legal-table"')) {
+    throw new Error(`Expected responsive .legal-table in dist/${tablePage}`);
+  }
+  const tdWithoutLabel = /<td(?![^>]*data-label=)/i;
+  if (tdWithoutLabel.test(html)) {
+    throw new Error(`Found <td> without mobile data-label in dist/${tablePage}`);
+  }
+}
+
+console.log(`Postbuild verified ${requiredOutputs.length} required outputs and Meowoirs legal checks in dist/.`);

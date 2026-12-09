@@ -98,17 +98,25 @@ export function LegalCenterPage() {
                           </Text>
                         </VStack>
                       </HStack>
-                      <Badge variant="neutral" label="v1.5 · Dec 2026" />
+                      <Badge variant="neutral" label="v1.2 · Dec 2026" />
                     </HStack>
 
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
                       Offline-first cat memory journal, photo notes, and dual mood reflections
-                      stored locally in SQLite.
+                      stored locally on your device.
                     </Text>
 
                     <VStack gap={2}>
                       <a href="/privacy/meowoirs" className="legal-doc-link-row">
                         <span>Meowoirs Privacy Policy</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </a>
+                      <a href="/gdpr/meowoirs" className="legal-doc-link-row">
+                        <span>Meowoirs GDPR Privacy Notice (EU / EEA / UK)</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </a>
+                      <a href="/kvkk/meowoirs" className="legal-doc-link-row">
+                        <span>Meowoirs KVKK Aydınlatma Metni (Türkiye · TR)</span>
                         <ChevronRight size={16} aria-hidden="true" />
                       </a>
                       <a href="/terms/meowoirs" className="legal-doc-link-row">
@@ -117,10 +125,6 @@ export function LegalCenterPage() {
                       </a>
                       <a href="/disclaimer/meowoirs" className="legal-doc-link-row">
                         <span>Meowoirs Veterinary Disclaimer</span>
-                        <ChevronRight size={16} aria-hidden="true" />
-                      </a>
-                      <a href="/kvkk/meowoirs" className="legal-doc-link-row">
-                        <span>Meowoirs KVKK Aydınlatma Metni (TR)</span>
                         <ChevronRight size={16} aria-hidden="true" />
                       </a>
                     </VStack>

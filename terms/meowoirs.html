@@ -105,9 +105,10 @@
               <div class="sidebar-group-title">Meowoirs documents</div>
               <ul class="toc-list">
                 <li><a href="/privacy/meowoirs" class="toc-link">Privacy Policy</a></li>
+                <li><a href="/gdpr/meowoirs" class="toc-link">GDPR Privacy Notice (EU / EEA / UK)</a></li>
+                <li><a href="/kvkk/meowoirs" class="toc-link">KVKK Aydınlatma Metni (Türkiye · TR)</a></li>
                 <li><a href="/terms/meowoirs" class="toc-link" aria-current="true">Terms of Service</a></li>
                 <li><a href="/disclaimer/meowoirs" class="toc-link">Veterinary Disclaimer</a></li>
-                <li><a href="/kvkk/meowoirs" class="toc-link">KVKK Aydınlatma Metni (TR)</a></li>
               </ul>
             </div>
 
@@ -130,11 +131,11 @@
               </div>
               <h1 class="page-title">Meowoirs Terms of Service</h1>
               <div class="legal-meta">
-                <span>Effective Date: 8 December 2026</span>
+                <span>Effective Date: 9 December 2026</span>
                 <span>·</span>
-                <span>Last Updated: 8 December 2026</span>
+                <span>Last Updated: 9 December 2026</span>
                 <span>·</span>
-                <span>Legal Version: 1.5</span>
+                <span>Legal Version: 1.2</span>
                 <span>·</span>
                 <span>Publisher: Hakkı Burak Özkan (LIMANEX)</span>
               </div>
@@ -161,19 +162,26 @@
               <h2 class="legal-h2">3. User Content, Local Storage &amp; Backup Responsibility</h2>
               <ul class="legal-bullets">
                 <li><strong>Ownership:</strong> You retain full ownership of all notes, cat profiles, reflections, and photos you create or attach in Meowoirs ("User Content").</li>
-                <li><strong>Local-Only Journal Architecture:</strong> Meowoirs has no user accounts, logins, cloud synchronization, or remote journal database. Local records remain on your Device (<code>meowoirs_database.sqlite</code> managed via Drift, <code>meowoirs_photos</code>, <code>SharedPreferences</code>).</li>
-                <li><strong>Deletion Behavior:</strong> Deleting a memory removes its local SQLite record (and cleans up unreferenced app-private photo copies) without deleting the original photo from your device gallery or wiping physical storage sectors. Deleting a cat profile removes the cat record while preserving existing memories with the cat name recorded on each memory.</li>
-                <li><strong>Backups:</strong> On Android, Auto Backup and device-to-device data transfer are disabled (<code>allowBackup="false"</code>, <code>data_extraction_rules.xml</code>). On iOS, OS-level backups depend solely on your iOS device settings. You are solely responsible for maintaining independent backups of valued photos and notes; the Publisher cannot access or restore lost local data.</li>
+                <li><strong>Local-Only Journal Architecture:</strong> Meowoirs has no user accounts, logins, cloud synchronization, or remote journal database. Local records, photos, and settings remain stored only on your Device.</li>
+                <li><strong>Deletion Behavior:</strong> Deleting a memory removes its local database record (and cleans up unused app-private photo copies) without deleting the original photo from your device gallery or wiping physical storage sectors. Deleting a cat profile removes the cat record while preserving existing memories with the cat name recorded on each memory.</li>
+                <li><strong>Backups:</strong> On Android, automatic cloud backup and device-to-device data extraction are disabled in the app configuration. On iOS, operating-system backups depend solely on your iOS device settings. You are solely responsible for maintaining independent backups of valued photos and notes; the Publisher cannot access or restore lost local data.</li>
               </ul>
             </section>
 
-            <section class="legal-section">
-              <h2 class="legal-h2">4. Acceptable Use, License &amp; Intellectual Property</h2>
-              <p class="legal-p">Hakkı Burak Özkan grants you a personal, revocable, non-exclusive, non-transferable license to use Meowoirs for personal, non-commercial journaling. You agree not to:</p>
+            <section class="legal-section" id="s4">
+              <h2 class="legal-h2">4. User Responsibility, Acceptable Use &amp; Intellectual Property</h2>
+              <p class="legal-p"><strong>User Responsibility:</strong> You remain responsible for:</p>
+              <ul class="legal-bullets">
+                <li><strong>Device Security &amp; Backups:</strong> Protecting access to your Device (such as screen locks and operating-system updates) and maintaining independent backups of important cat profiles, journal notes, and photos, since Meowoirs stores personal journal content strictly locally on your Device with no publisher cloud backup.</li>
+                <li><strong>Lawful Content &amp; Submissions:</strong> Ensuring that notes, images, and any materials you keep in the Application or voluntarily send to the Publisher (for example, via support emails) are lawful and do not infringe third-party copyright, privacy, personality, or other legal rights.</li>
+                <li><strong>Subscriptions &amp; Store Controls:</strong> Reviewing app store pricing, trial eligibility, and auto-renewal terms before purchasing, and managing or canceling any active subscription through your Google Play or Apple App Store account settings.</li>
+                <li><strong>Pet Care Decisions:</strong> Consulting a licensed veterinarian for all feline health, dietary, or emergency decisions rather than relying on informal journal notes or mood tags.</li>
+              </ul>
+              <p class="legal-p"><strong>Acceptable Use &amp; License:</strong> Hakkı Burak Özkan grants you a personal, revocable, non-exclusive, non-transferable license to use Meowoirs for personal, non-commercial journaling. You agree not to:</p>
               <ul class="legal-bullets">
                 <li>Reverse engineer or decompile the Application, except where permitted by mandatory applicable law.</li>
-                <li>Tamper with mandatory legal consent gates, subscription entitlement checks, security controls, or advertising functionality, or generate invalid/automated ad traffic.</li>
-                <li>Use the Application for unlawful or abusive purposes.</li>
+                <li>Tamper with mandatory legal consent gates, subscription entitlement checks, security controls, or advertising functionality, or generate invalid or automated ad traffic.</li>
+                <li>Use the Application for unlawful, harmful, or abusive purposes.</li>
               </ul>
               <p class="legal-p">The Application's software code, UI design, icons, and the "Meowoirs" and "LIMANEX" names/marks belong to Hakkı Burak Özkan and applicable licensors.</p>
             </section>
@@ -207,31 +215,39 @@
               <h3 class="legal-h3">5.4. Purchase Restoration, Premium Entitlement &amp; Data Preservation</h3>
               <ul class="legal-bullets">
                 <li><strong>Restoring Purchases:</strong> If you reinstall Meowoirs or switch devices using the same store account, you can tap "Restore Purchases" on the Premium screen to re-sync an active <code>premium</code> entitlement (internet connection required).</li>
-                <li><strong>Ad-Free Experience:</strong> While your <code>premium</code> entitlement is active, Meowoirs disables Google Mobile Ads initialization and does not display banner or interstitial advertisements. Future Premium features, if and when released in later app updates, are subject to change and separate availability notices.</li>
+                <li><strong>Ad-Free Experience &amp; Feature Access:</strong> While your <code>premium</code> entitlement is active, Meowoirs removes banner and interstitial advertisements and grants early or immediate access to upcoming Premium features (such as Memory Collage) if and when released in future updates, subject to change and separate availability notices.</li>
                 <li><strong>Subscription Expiration:</strong> If your Premium subscription expires or is canceled, your locally saved cat profiles, memories, notes, and photos remain untouched on your Device; standard consent-gated free-tier ads resume.</li>
               </ul>
             </section>
 
-            <section class="legal-section">
-              <h2 class="legal-h2">6. Advertising, Third-Party Services &amp; External Links</h2>
-              <p class="legal-p">Meowoirs integrates RevenueCat (for subscription status), Google Play Billing / Apple In-App Purchase, Google Mobile Ads (AdMob) for free-tier users, Google User Messaging Platform (UMP), and Firebase Crashlytics / Installations (Release-only after legal consent and separate optional diagnostics opt-in enabled in Onboarding, Legal Gate, or Settings → Diagnostics &amp; Crash Reports) as detailed in the <a href="/privacy/meowoirs">Meowoirs Privacy Policy</a>, <a href="/kvkk/meowoirs"><code>KVKK_AYDINLATMA_METNI_TR.txt</code></a>, and <code>THIRD_PARTY_SERVICES.txt</code> inside the Application. Meowoirs may also show optional links to <a href="/">https://limanexstudio.com</a> and other LIMANEX apps (such as <a href="/apps/vitacase">VitaCase</a>). Third-party app stores, advertisements, and external websites are governed by their own terms and policies, and the Publisher is not responsible for third-party content or store outages.</p>
+            <section class="legal-section" id="s6">
+              <h2 class="legal-h2">6. Third-Party Services, Advertising &amp; External Links</h2>
+              <p class="legal-p">Meowoirs integrates RevenueCat (for subscription status), Google Play Billing / Apple In-App Purchase, Google Mobile Ads (AdMob) for free-tier users, Google User Messaging Platform (UMP), and Firebase Crashlytics / Installations (enabled only in published production versions after mandatory legal acceptance and separate optional diagnostics opt-in in setup or Settings under Diagnostics &amp; Crash Reports) as detailed in the <a href="/privacy/meowoirs">Meowoirs Privacy Policy</a>, the <a href="/gdpr/meowoirs">GDPR Privacy Notice</a>, our <a href="/kvkk/meowoirs">Turkish KVKK Privacy Notice</a>, and the in-app Third-Party Services section. Meowoirs may also show optional links to <a href="/">https://limanexstudio.com</a> and other LIMANEX apps (such as <a href="/apps/vitacase">VitaCase</a>).</p>
+              <p class="legal-p"><strong>Third-Party Services Responsibility:</strong> Integrated external SDKs, app stores, payment processors, third-party advertisements, and external websites are operated independently by their respective providers under their own terms and privacy policies, outside the Publisher's direct operational control. To the extent permitted by applicable law, the Publisher is not responsible for third-party service outages, store billing or refund decisions, network interruptions, advertisement content, or independent acts or omissions of third-party providers. Nothing in this section limits any non-waivable statutory responsibility that applies to the Publisher under mandatory Turkish, EU/EEA, or UK consumer protection or data protection laws.</p>
             </section>
 
-            <section class="legal-section">
+            <section class="legal-section" id="s7">
               <h2 class="legal-h2">7. No Veterinary or Medical Advice</h2>
               <p class="legal-p">Meowoirs is strictly a memory journal and is NOT a veterinary, medical, diagnostic, or emergency animal care service. Never rely on journal notes or mood tags to assess feline health; always consult a licensed veterinarian for any medical concern. Please also review the <a href="/disclaimer/meowoirs">Meowoirs Legal &amp; Veterinary Health Disclaimer</a>.</p>
             </section>
 
-            <section class="legal-section">
-              <h2 class="legal-h2">8. Service Availability, Termination, Warranties &amp; Liability</h2>
+            <section class="legal-section" id="s8">
+              <h2 class="legal-h2">8. Service Availability, Warranties &amp; Limitation of Liability</h2>
               <p class="legal-p">The Publisher does not guarantee uninterrupted availability of third-party online services (including app store billing servers, RevenueCat, UMP, or AdMob). Local core journaling functions remain usable offline on your Device. The Publisher may update, modify, or discontinue features of the Application at any time via Google Play or Apple App Store and may require re-acceptance of updated legal terms before continued use when material changes occur. You may stop using the Application at any time by uninstalling it (and canceling any active store subscription in your store account settings).</p>
-              <p class="legal-p"><strong>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APPLICATION IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS WITHOUT WARRANTIES OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY.</strong></p>
-              <p class="legal-p">To the maximum extent permitted by applicable law, the Publisher shall not be liable for indirect, incidental, consequential, or punitive damages, or loss of local data arising from your use of or inability to use the Application. Nothing in these Terms limits or excludes any mandatory statutory consumer protection rights or liabilities that cannot lawfully be excluded or limited under applicable law (including liability under mandatory laws of the Republic of Türkiye for intentional misconduct, gross negligence, fraud, death, or personal injury).</p>
+              <p class="legal-p"><strong>Disclaimer of Warranties:</strong> To the maximum extent permitted by applicable law, and subject to mandatory statutory conformity and consumer warranty rights, the Application is provided on an "AS IS" and "AS AVAILABLE" basis without additional warranties of any kind, express, implied, or statutory.</p>
+              <p class="legal-p"><strong>Limitation of Liability (Subject to Legal Review):</strong> To the maximum extent permitted by applicable law, the Publisher shall not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of locally stored device data arising from device damage, operating-system behavior, accidental deletion, uninstallation, or the absence of independent backups. Where a monetary limitation on direct liability is permitted by applicable law, the Publisher's total aggregate liability arising out of or relating to the Application shall not exceed the total subscription fees actually paid by you for Meowoirs Premium during the twelve (12) months immediately preceding the event giving rise to the claim (or, if you used only the free version, the minimum extent of liability permitted by mandatory applicable law).</p>
+              <p class="legal-p"><strong>Preservation of Mandatory Rights &amp; Non-Excludable Liability:</strong> Nothing in these Terms excludes, restricts, or limits (a) liability for intentional misconduct (wilful intent), gross negligence, or fraud; (b) liability for death or personal injury; (c) any mandatory statutory consumer rights, digital-content conformity remedies, or non-excludable liabilities under Turkish law (including Law No. 6502 on Consumer Protection and Law No. 6098 Turkish Code of Obligations, including Article 115), EU/EEA consumer and digital-content laws of your Member State of habitual residence (including protections against unfair contract terms under EU Directive 93/13/EEC and digital conformity rules under Directive (EU) 2019/770), or UK consumer law; or (d) your right to bring a claim before a competent court, consumer arbitration committee, or supervisory authority.</p>
             </section>
 
-            <section class="legal-section">
-              <h2 class="legal-h2">9. Governing Law, Severability &amp; Contact</h2>
-              <p class="legal-p">These Terms are governed by the laws of the Republic of Türkiye, without displacing mandatory consumer protections or mandatory local dispute-resolution forums applicable in your jurisdiction of residence. If any provision is held unenforceable, the remaining provisions stay in effect. Together with the Privacy Policy, Legal Disclaimer, Third-Party Services disclosure, and applicable KVKK notice, these Terms form the agreement regarding Meowoirs.</p>
+            <section class="legal-section" id="s9">
+              <h2 class="legal-h2">9. Indemnification</h2>
+              <p class="legal-p"><strong>Proportionate Responsibility (Subject to Legal Review):</strong> To the extent permitted by applicable law, you agree to be responsible for and compensate the Publisher for direct, reasonably foreseeable third-party claims or documented losses directly caused by (a) your unlawful use of the Application, (b) your intentional tampering with mandatory legal consent gates, subscription verification, or advertising controls, or (c) third-party rights infringement in materials you voluntarily transmit to the Publisher (such as support emails).</p>
+              <p class="legal-p"><strong>Consumer Safeguard Carve-Out:</strong> This indemnification clause does not apply to consumers to the extent it would be invalid, unfair, or disproportionate under mandatory Turkish, EU/EEA, or UK consumer protection laws (including Law No. 6502 and EU Directive 93/13/EEC). It does not transfer the Publisher's own statutory or technical obligations to you and does not limit your right to assert legal claims or defenses in good faith.</p>
+            </section>
+
+            <section class="legal-section" id="s10">
+              <h2 class="legal-h2">10. Governing Law, Severability &amp; Contact</h2>
+              <p class="legal-p">These Terms are governed by the laws of the Republic of Türkiye, without displacing mandatory consumer protections or mandatory local dispute-resolution forums applicable in your jurisdiction of residence. If any provision is held unenforceable, the remaining provisions stay in effect. Together with the <a href="/privacy/meowoirs">Privacy Policy</a>, <a href="/disclaimer/meowoirs">Legal &amp; Veterinary Health Disclaimer</a>, <a href="/gdpr/meowoirs">GDPR Privacy Notice</a>, and <a href="/kvkk/meowoirs">Turkish KVKK Privacy Notice</a>, these Terms form the agreement regarding Meowoirs.</p>
               <p class="legal-p"><strong>Legal Publisher:</strong> Hakkı Burak Özkan (Independent Individual Developer) · <strong>Brand / Studio Name:</strong> LIMANEX · <strong>Country:</strong> Türkiye · <strong>Email:</strong> <a href="mailto:limanexsoftware@outlook.com">limanexsoftware@outlook.com</a> · <strong>Website:</strong> <a href="/">https://limanexstudio.com</a> · <strong>Public Terms of Service:</strong> <a href="/terms/meowoirs">https://limanexstudio.com/terms/meowoirs</a></p>
             </section>
           </article>
@@ -274,9 +290,10 @@
           <ul class="footer-list">
             <li><a href="/privacy" class="footer-link">Legal center</a></li>
             <li><a href="/privacy/meowoirs" class="footer-link">Meowoirs privacy</a></li>
+            <li><a href="/gdpr/meowoirs" class="footer-link">Meowoirs GDPR</a></li>
+            <li><a href="/kvkk/meowoirs" class="footer-link">Meowoirs KVKK (TR)</a></li>
             <li><a href="/terms/meowoirs" class="footer-link">Meowoirs terms</a></li>
             <li><a href="/disclaimer/meowoirs" class="footer-link">Meowoirs disclaimer</a></li>
-            <li><a href="/kvkk/meowoirs" class="footer-link">Meowoirs KVKK (TR)</a></li>
             <li><a href="/privacy/vitacase" class="footer-link">VitaCase terms and privacy</a></li>
             <li><a href="/delete-account" class="footer-link">Data deletion</a></li>
             <li><a href="mailto:limanexsoftware@outlook.com" class="footer-link">Support</a></li>

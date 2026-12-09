@@ -87,7 +87,7 @@ export function MeowoirsPage() {
                 </HStack>
 
                 <Text type="supporting" color="secondary">
-                  Free to use · No sign-up required · 100% offline SQLite
+                  Free to use · No sign-up required · 100% offline on-device storage
                 </Text>
               </VStack>
 
@@ -109,7 +109,7 @@ export function MeowoirsPage() {
           <ul className="trust-bar-list">
             <li className="trust-bar-item">
               <ShieldCheck size={17} strokeWidth={1.75} aria-hidden="true" />
-              <span>100% offline-first SQLite storage</span>
+              <span>100% offline-first on-device storage</span>
             </li>
             <li className="trust-bar-item">
               <Lock size={17} strokeWidth={1.75} aria-hidden="true" />
@@ -173,7 +173,7 @@ export function MeowoirsPage() {
                   <Heading level={3}>100% offline-first and private</Heading>
                   <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
                     Your memories belong to you alone. No account is required and no remote servers
-                    collect your photos — everything stays in local Room SQLite storage.
+                    collect your photos — everything stays privately in local on-device storage.
                   </Text>
                 </VStack>
               </li>
@@ -242,7 +242,7 @@ export function MeowoirsPage() {
                   </HStack>
                   <HStack gap={3} vAlign="center">
                     <Database size={18} strokeWidth={1.75} aria-hidden="true" />
-                    <Text type="body">100% offline-first SQLite on-device storage</Text>
+                    <Text type="body">100% offline-first on-device storage</Text>
                   </HStack>
                 </VStack>
               </VStack>
@@ -252,12 +252,20 @@ export function MeowoirsPage() {
               <VStack gap={4}>
                 <Heading level={2}>Legal and privacy</Heading>
                 <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
-                  Review policies governing Meowoirs local SQLite storage, photo privacy, terms of
-                  service, and veterinary disclaimer.
+                  Review policies governing Meowoirs local on-device storage, photo privacy, terms of
+                  service, regional privacy notices, and veterinary disclaimer.
                 </Text>
                 <VStack gap={2}>
                   <a href="/privacy/meowoirs" className="legal-doc-link-row">
                     <span>Meowoirs Privacy Policy</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/gdpr/meowoirs" className="legal-doc-link-row">
+                    <span>GDPR Privacy Notice (EU / EEA / UK)</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/kvkk/meowoirs" className="legal-doc-link-row">
+                    <span>KVKK Aydınlatma Metni (Türkiye · Türkçe)</span>
                     <ChevronRight size={16} aria-hidden="true" />
                   </a>
                   <a href="/terms/meowoirs" className="legal-doc-link-row">
@@ -266,10 +274,6 @@ export function MeowoirsPage() {
                   </a>
                   <a href="/disclaimer/meowoirs" className="legal-doc-link-row">
                     <span>Veterinary Disclaimer</span>
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </a>
-                  <a href="/kvkk/meowoirs" className="legal-doc-link-row">
-                    <span>KVKK Aydınlatma Metni (Türkçe / TR)</span>
                     <ChevronRight size={16} aria-hidden="true" />
                   </a>
                 </VStack>

@@ -14,7 +14,7 @@ import { STUDIO_EMAIL } from '../data/studioData';
 const SUPPORT_FAQS = [
   {
     q: 'Do VitaCase or Meowoirs store my files on Limanex servers?',
-    a: 'No. Both applications run on local-first architectures without user accounts or cloud vaults. VitaCase encrypts PDFs and records on your device using Android Keystore AES-256-GCM, and Meowoirs keeps journal photos and notes inside local Room SQLite storage.',
+    a: 'No. Both applications run on local-first architectures without user accounts or cloud vaults. VitaCase encrypts PDFs and records on your device using Android Keystore AES-256-GCM, and Meowoirs keeps journal photos and notes privately inside local on-device storage.',
   },
   {
     q: 'Does VitaCase scan or read my blood test PDFs with OCR or AI?',

@@ -63,6 +63,7 @@
     { "source": "/apps/meowoirs/privacy", "destination": "/privacy/meowoirs.html" },
     { "source": "/apps/meowoirs/terms", "destination": "/terms/meowoirs.html" },
     { "source": "/apps/meowoirs/disclaimer", "destination": "/disclaimer/meowoirs.html" },
-    { "source": "/apps/meowoirs/kvkk", "destination": "/kvkk/meowoirs.html" }
+    { "source": "/apps/meowoirs/kvkk", "destination": "/kvkk/meowoirs.html" },
+    { "source": "/apps/meowoirs/gdpr", "destination": "/gdpr/meowoirs.html" }
   ]
 }
