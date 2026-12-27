@@ -79,8 +79,7 @@ export function TermsPage() {
                         <strong>Hakkı Burak Özkan</strong> (Independent Individual Developer;{' '}
                         <strong>LIMANEX</strong> brand/studio), you agree to use this website solely
                         for lawful informational purposes and not to disrupt its availability, probe
-                        endpoints unlawfully, submit automated spam via the contact form, or bypass
-                        security controls.
+                        endpoints unlawfully, or bypass security controls.
                       </Text>
                     </VStack>
                   </section>

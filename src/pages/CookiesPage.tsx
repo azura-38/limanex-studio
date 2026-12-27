@@ -142,15 +142,13 @@ export function CookiesPage() {
 
                   <section id="contact-requests">
                     <VStack gap={2}>
-                      <Heading level={2}>4. Contact form and email inquiries</Heading>
+                      <Heading level={2}>4. Direct email contact (no web form)</Heading>
                       <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                        Submitting the form on <Link href="/contact">/contact</Link> sends your name,
-                        email address, and message to our serverless endpoint (
-                        <Text type="code">/api/contact</Text>) solely to respond to your inquiry — we
-                        do not store messages in a website database. When no email provider is
-                        configured on the hosting environment, the page gracefully falls back to a
-                        client-side <Text type="code">mailto:</Text> draft addressed to{' '}
-                        <Link href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</Link>.
+                        This website does not operate a contact form or backend submission API. The{' '}
+                        <Link href="/contact">/contact</Link> page provides our official email
+                        address (<Link href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</Link>) and
+                        legal notices for voluntary email senders. Any email you choose to send is
+                        used solely to respond to your inquiry.
                       </Text>
                       <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
                         Read our full{' '}

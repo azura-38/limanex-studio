@@ -1,40 +1,36 @@
-import { type FormEvent, useRef, useState } from 'react';
+import { useState } from 'react';
+import { Badge } from '@astryxdesign/core/Badge';
 import { Banner } from '@astryxdesign/core/Banner';
 import { BreadcrumbItem, Breadcrumbs } from '@astryxdesign/core/Breadcrumbs';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
+import { Divider } from '@astryxdesign/core/Divider';
 import { Heading } from '@astryxdesign/core/Heading';
 import { HStack } from '@astryxdesign/core/HStack';
 import { Link } from '@astryxdesign/core/Link';
 import { Text } from '@astryxdesign/core/Text';
-import { TextArea } from '@astryxdesign/core/TextArea';
-import { TextInput } from '@astryxdesign/core/TextInput';
 import { VStack } from '@astryxdesign/core/VStack';
-import { ArrowRight, Check, Copy, Mail } from 'lucide-react';
+import { Check, Copy, Mail, ShieldAlert } from 'lucide-react';
 import { StudioShell } from '../components/StudioShell';
-import { STUDIO_EMAIL } from '../data/studioData';
+import { PRIVACY_EMAIL, STUDIO_EMAIL } from '../data/studioData';
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const INQUIRY_TOPICS = [
+  {
+    label: 'App Support (VitaCase / Meowoirs)',
+    subject: 'App Support — Limanex Studio',
+  },
+  {
+    label: 'Privacy, KVKK & GDPR Request',
+    subject: 'Privacy / KVKK Request — Limanex Studio',
+  },
+  {
+    label: 'Partnerships, Press & General',
+    subject: 'Studio Inquiry — Limanex Studio',
+  },
+];
 
 export function ContactPage() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [companyWebsite, setCompanyWebsite] = useState('');
-  const formStartedAtRef = useRef<number>(Date.now());
   const [copied, setCopied] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const [mailtoUrl, setMailtoUrl] = useState<string | null>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const buildMailtoUrl = (trimmedName: string, trimmedEmail: string, trimmedMessage: string) => {
-    const subject = encodeURIComponent(`Limanex Studio Inquiry — ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`,
-    );
-    return `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
-  };
 
   const handleCopyEmail = async () => {
     try {
@@ -54,88 +50,11 @@ export function ContactPage() {
     window.setTimeout(() => setCopied(false), 2200);
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
-
-    setSuccessMsg(null);
-    setMailtoUrl(null);
-
-    if (trimmedName.length < 2) {
-      setErrorMsg('Please enter your full name (at least 2 characters).');
-      return;
-    }
-
-    if (!EMAIL_RE.test(trimmedEmail)) {
-      setErrorMsg('Please enter a valid email address.');
-      return;
-    }
-
-    if (trimmedMessage.length < 10) {
-      setErrorMsg('Please write a message of at least 10 characters.');
-      return;
-    }
-
-    setErrorMsg(null);
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
-          message: trimmedMessage,
-          companyWebsite,
-          formStartedAt: formStartedAtRef.current,
-        }),
-      });
-
-      const data = (await response.json().catch(() => null)) as
-        | { ok?: boolean; code?: string; error?: string; message?: string }
-        | null;
-
-      if (response.ok && data?.ok) {
-        setSuccessMsg(data.message ?? 'Your message has been sent. Thank you for reaching out.');
-        setName('');
-        setEmail('');
-        setMessage('');
-        setCompanyWebsite('');
-        formStartedAtRef.current = Date.now();
-        return;
-      }
-
-      if (response.status === 503 || response.status === 404 || data?.code === 'PROVIDER_NOT_CONFIGURED') {
-        setMailtoUrl(buildMailtoUrl(trimmedName, trimmedEmail, trimmedMessage));
-        setErrorMsg(
-          'Direct server email delivery is not configured yet in this environment. You can send your inquiry directly using your email app below.',
-        );
-        return;
-      }
-
-      setErrorMsg(
-        data?.error ??
-          `We could not send your message right now. Please try again or email ${STUDIO_EMAIL} directly.`,
-      );
-      setMailtoUrl(buildMailtoUrl(trimmedName, trimmedEmail, trimmedMessage));
-    } catch {
-      setErrorMsg(
-        `Network error while submitting your message. You can send it directly via your email app to ${STUDIO_EMAIL}.`,
-      );
-      setMailtoUrl(buildMailtoUrl(trimmedName, trimmedEmail, trimmedMessage));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <StudioShell>
       <section className="studio-section" aria-label="Contact Limanex Studio">
         <div className="studio-container hero-enter">
-          <VStack gap={5}>
+          <VStack gap={6}>
             <Breadcrumbs>
               <BreadcrumbItem href="/">Home</BreadcrumbItem>
               <BreadcrumbItem isCurrent>Contact</BreadcrumbItem>
@@ -143,144 +62,148 @@ export function ContactPage() {
 
             <div className="split-grid">
               <VStack gap={4} hAlign="start">
-                <h1 className="page-display">Get in touch</h1>
+                <h1 className="page-display">Get in touch by email</h1>
                 <p className="lead-copy">
-                  Whether you have a question about VitaCase or Meowoirs, privacy inquiries, or
-                  partnership opportunities, send a note anytime.
+                  Limanex Studio does not operate a web contact form. To protect your privacy and
+                  avoid storing messages on website servers, please contact us directly by email.
                 </p>
 
-                <Card padding={4} elevation="none" width="100%">
-                  <VStack gap={2}>
+                <Card padding={5} elevation="low" width="100%">
+                  <VStack gap={3}>
                     <Text type="label" weight="semibold" color="secondary">
-                      Direct email
+                      Official email address
                     </Text>
-                    <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
-                      <Link href={`mailto:${STUDIO_EMAIL}`} color="primary" weight="medium">
-                        <HStack gap={2} vAlign="center" as="span">
-                          <Mail size={16} aria-hidden="true" />
-                          <span>{STUDIO_EMAIL}</span>
-                        </HStack>
-                      </Link>
+                    <Link href={`mailto:${STUDIO_EMAIL}`} color="primary" weight="semibold">
+                      <HStack gap={2} vAlign="center" as="span">
+                        <Mail size={18} aria-hidden="true" />
+                        <span style={{ fontSize: '1.05rem', wordBreak: 'break-word' }}>
+                          {STUDIO_EMAIL}
+                        </span>
+                      </HStack>
+                    </Link>
+                    <HStack gap={2} wrap="wrap">
                       <Button
-                        label={copied ? 'Copied' : 'Copy'}
+                        label="Open email app"
+                        variant="primary"
+                        size="md"
+                        href={`mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent('Limanex Studio Inquiry')}`}
+                        icon={<Mail size={15} />}
+                      />
+                      <Button
+                        label={copied ? 'Copied' : 'Copy email'}
                         variant="secondary"
-                        size="sm"
-                        icon={copied ? <Check size={14} /> : <Copy size={14} />}
+                        size="md"
+                        icon={copied ? <Check size={15} /> : <Copy size={15} />}
                         onClick={() => void handleCopyEmail()}
                       />
+                    </HStack>
+                    <HStack gap={2} wrap="wrap">
+                      <Badge variant="info" label="Response target: 24–48 hours" />
+                      <Badge variant="success" label="No web form" />
                     </HStack>
                   </VStack>
                 </Card>
 
-                <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
-                  We aim to respond to all developer inquiries, studio collaborations, and support
-                  requests within 24–48 hours.
-                </Text>
+                <Card padding={4} elevation="none" width="100%">
+                  <VStack gap={2}>
+                    <Text type="label" weight="semibold" color="secondary">
+                      Suggested email subjects
+                    </Text>
+                    <VStack gap={1.5}>
+                      {INQUIRY_TOPICS.map((topic) => (
+                        <Link
+                          key={topic.label}
+                          href={`mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(topic.subject)}`}
+                          color="primary"
+                          type="supporting"
+                        >
+                          {topic.label}
+                        </Link>
+                      ))}
+                    </VStack>
+                  </VStack>
+                </Card>
               </VStack>
 
-              <Card padding={6} elevation="low">
-                <form onSubmit={(e) => void handleSubmit(e)} noValidate>
-                  <VStack gap={4}>
-                    <Heading level={2}>Send a message</Heading>
-
-                    {errorMsg && (
-                      <Banner
-                        status="error"
-                        title={mailtoUrl ? 'Use email fallback' : 'Unable to send'}
-                        description={errorMsg}
-                        collapsible={false}
-                        endContent={
-                          mailtoUrl ? (
-                            <Button
-                              label="Open in email app"
-                              variant="secondary"
-                              size="sm"
-                              href={mailtoUrl}
-                            />
-                          ) : undefined
-                        }
-                      />
-                    )}
-
-                    {successMsg && (
-                      <Banner
-                        status="success"
-                        title="Message sent"
-                        description={successMsg}
-                        collapsible={false}
-                      />
-                    )}
-
-                    {/* Honeypot spam protection field — hidden from humans & screen readers */}
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        left: '-10000px',
-                        width: 1,
-                        height: 1,
-                        overflow: 'hidden',
-                      }}
-                    >
-                      <label htmlFor="company-website">Company website</label>
-                      <input
-                        id="company-website"
-                        name="companyWebsite"
-                        type="text"
-                        tabIndex={-1}
-                        autoComplete="off"
-                        value={companyWebsite}
-                        onChange={(e) => setCompanyWebsite(e.target.value)}
-                      />
-                    </div>
-
-                    <TextInput
-                      label="Name"
-                      value={name}
-                      onChange={setName}
-                      placeholder="Your full name"
-                      isRequired
-                    />
-
-                    <TextInput
-                      label="Email address"
-                      type="email"
-                      value={email}
-                      onChange={setEmail}
-                      placeholder="you@example.com"
-                      isRequired
-                    />
-
-                    <TextArea
-                      label="Message"
-                      value={message}
-                      onChange={setMessage}
-                      placeholder="How can we help?"
-                      rows={5}
-                      isRequired
-                    />
-
-                    <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
-                      Your contact details are used solely to respond to your inquiry. Read our{' '}
-                      <Link href="/website-privacy#en-privacy">Website Privacy Policy</Link> ·{' '}
-                      <Link href="/website-privacy#tr-kvkk">
-                        KVKK Aydınlatma Metni (TR)
-                      </Link>
-                      .
+              <Card padding={6} elevation="none">
+                <VStack gap={4}>
+                  <VStack gap={1}>
+                    <Heading level={2}>Before you send an email</Heading>
+                    <Text type="supporting" color="secondary">
+                      Legal notices &amp; warnings · E-posta göndermeden önce yasal bilgilendirme
+                      ve uyarılar
                     </Text>
-
-                    <HStack hAlign="start">
-                      <Button
-                        type="submit"
-                        label={isSubmitting ? 'Sending...' : 'Send message'}
-                        variant="primary"
-                        size="lg"
-                        isDisabled={isSubmitting}
-                        endContent={<ArrowRight size={16} />}
-                      />
-                    </HStack>
                   </VStack>
-                </form>
+
+                  <Banner
+                    status="warning"
+                    title="Do not attach sensitive, medical, or financial records"
+                    description="Never send blood tests, medical PDFs, prescriptions, T.C. Kimlik / government ID copies, or payment card numbers by email. (Tahlil, reçete, sağlık belgesi, kimlik fotokopisi veya kart bilgisi göndermeyiniz.)"
+                    collapsible={false}
+                  />
+
+                  <VStack gap={2}>
+                    <Heading level={3}>1. Privacy &amp; KVKK Article 10 Disclosure</Heading>
+                    <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
+                      Emailing us is strictly voluntary. Your email address and message content are
+                      processed solely to evaluate and reply to your inquiry (KVKK Art. 5/2-c &amp;
+                      5/2-f; GDPR Art. 6(1)(b)/(f)), kept only while needed to resolve the request
+                      or fulfill legal obligations, and never used for marketing or ad targeting.
+                    </Text>
+                    <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
+                      E-posta gönderimi tamamen gönüllüdür; adresiniz ve mesajınız yalnızca talebinizi
+                      yanıtlamak amacıyla işlenir, pazarlama için kullanılmaz.
+                    </Text>
+                  </VStack>
+
+                  <Divider />
+
+                  <VStack gap={2}>
+                    <Heading level={3}>2. Not for Medical, Veterinary, or Emergency Use</Heading>
+                    <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
+                      This inbox is not monitored for emergencies and never replaces a licensed
+                      physician or veterinarian. In an emergency, call <strong>112</strong>{' '}
+                      (Türkiye / EU), <strong>911</strong> (US / Canada), or <strong>999</strong>{' '}
+                      (UK) immediately. (Acil durumlarda 112’yi arayınız.)
+                    </Text>
+                  </VStack>
+
+                  <Divider />
+
+                  <VStack gap={2}>
+                    <Heading level={3}>3. Data Subject Rights &amp; Formal Applications</Heading>
+                    <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
+                      For KVKK Art. 11 or applicable GDPR requests (including deleting a support
+                      email you sent), email{' '}
+                      <Link href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</Link>. Electronic
+                      requests are answered free of charge within 30 days. Formal written and KEP
+                      requirements under Turkish <em>Veri Sorumlusuna Başvuru Usul ve Esasları
+                      Hakkında Tebliğ</em> apply separately.
+                    </Text>
+                    <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
+                      Security vulnerabilities:{' '}
+                      <Link href="/.well-known/security.txt">/.well-known/security.txt</Link>
+                    </Text>
+                  </VStack>
+
+                  <Divider />
+
+                  <HStack gap={3} wrap="wrap" vAlign="center">
+                    <ShieldAlert size={15} aria-hidden="true" />
+                    <Link href="/website-privacy#tr-kvkk" type="supporting" weight="medium">
+                      KVKK Aydınlatma (TR)
+                    </Link>
+                    <Link href="/website-privacy#en-privacy" type="supporting" weight="medium">
+                      Website Privacy (EN)
+                    </Link>
+                    <Link href="/legal-notice" type="supporting" weight="medium">
+                      Legal Notice / Künye
+                    </Link>
+                    <Link href="/terms" type="supporting" weight="medium">
+                      Website Terms
+                    </Link>
+                  </HStack>
+                </VStack>
               </Card>
             </div>
           </VStack>

@@ -116,12 +116,12 @@ export function WebsitePrivacyPage() {
                           amacıyla kısa süreli olarak işlenebilir.
                         </Text>
                         <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                          <strong>İletişim Formu Verileri (/contact):</strong> Ad, e-posta adresi ve
-                          mesaj içeriğiniz yalnızca iletişim talebinize yanıt verilmesi amacıyla{' '}
-                          <Text type="code">/api/contact</Text> uç noktası üzerinden işlenir. Web
-                          sitesi bir veritabanında iletişim mesajı saklamaz; sunucuda yapılandırılmış
-                          e-posta teslim sağlayıcısı bulunmadığında form güvenli biçimde yerel{' '}
-                          <Text type="code">mailto:</Text> taslak seçeneğini sunar.
+                          <strong>Doğrudan E-posta İletişimi (/contact):</strong> Web sitesinde
+                          herhangi bir iletişim formu veya mesaj saklayan sunucu/veritabanı API’si
+                          bulunmamaktadır. Kendi isteğinizle{' '}
+                          <Link href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</Link> adresine
+                          gönderdiğiniz e-postalar (gönderici adresi ve mesaj içeriği) yalnızca
+                          talebinizi değerlendirmek ve yanıtlamak amacıyla işlenir.
                         </Text>
                         <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
                           <strong>Çerezler, Yerel Depolama ve Yazı Tipleri:</strong> Sitede analitik,
@@ -142,8 +142,9 @@ export function WebsitePrivacyPage() {
                           veya ifasıyla doğrudan ilgili olması) ve m. 5/2-f (veri sorumlusunun meşru
                           menfaati); sunucu güvenliği ve erişim kayıtları m. 5/2-ç (hukuki yükümlülük)
                           ve m. 5/2-f kapsamında değerlendirilir. Barındırma hizmeti sağlayıcısı Vercel
-                          Inc. ve etkinleştirildiği takdirde e-posta iletim sağlayıcısı (ör. Resend)
-                          yurt dışı sunucularda teknik veri işleyebilir. 7499 sayılı Kanun ile değişik
+                          Inc. yurt dışı sunucularda teknik erişim verisi işleyebilir; gönüllü
+                          gönderdiğiniz e-postalar ise kullandığınız ve alıcı e-posta hizmet
+                          sağlayıcısının altyapısından geçebilir. 7499 sayılı Kanun ile değişik
                           KVKK m. 9 kapsamında Standart Sözleşme tescili ve 5 iş günü Kurul bildirimi
                           durumu bağımsız hukuki incelemeye tabidir; tamamlanmış bir tescil iddiasında
                           bulunulmamaktadır.
@@ -210,12 +211,12 @@ export function WebsitePrivacyPage() {
                           reliable delivery.
                         </Text>
                         <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                          <strong>Contact Form (/contact):</strong> Submitting the form sends your
-                          name, email address, and message to <Text type="code">/api/contact</Text> for
-                          the sole purpose of responding to your inquiry. We do not store submissions
-                          in a website database and do not log message contents. If no email delivery
-                          provider is configured on the server, the form offers a client-side{' '}
-                          <Text type="code">mailto:</Text> draft fallback.
+                          <strong>Direct Email Contact (/contact):</strong> This website does not
+                          host a web contact form or form-submission API and stores no visitor
+                          messages on a website database. Any email you voluntarily send to{' '}
+                          <Link href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</Link> is used
+                          solely to review and reply to your inquiry. Please do not attach medical,
+                          ID, or payment documents to emails.
                         </Text>
                         <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
                           <strong>Cookies, Storage &amp; Fonts:</strong> We do not use advertising
@@ -230,10 +231,10 @@ export function WebsitePrivacyPage() {
                       <VStack gap={2}>
                         <Heading level={3}>3. International Transfers, Retention &amp; Rights</Heading>
                         <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                          Vercel Inc. and any configured email relay (e.g., Resend) may process
-                          technical or message delivery metadata outside your country of residence. We
-                          retain inquiry emails only as long as needed to respond or meet mandatory
-                          legal obligations. Where GDPR or KVKK applies, you may request access,
+                          Vercel Inc. (hosting) and the email service infrastructure used to deliver
+                          voluntary emails may process technical metadata outside your country of
+                          residence. We retain inquiry emails only as long as needed to respond or
+                          meet mandatory legal obligations. Where GDPR or KVKK applies, you may request access,
                           rectification, erasure, restriction, or objection by emailing{' '}
                           <Link href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</Link>, and you
                           retain the right to lodge a complaint with your competent supervisory

@@ -51,7 +51,7 @@ export function SupportPage() {
 
                 <HStack gap={3} wrap="wrap">
                   <Button
-                    label="Open contact form"
+                    label="Contact & legal info"
                     variant="primary"
                     size="lg"
                     href="/contact"
