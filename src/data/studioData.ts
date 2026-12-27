@@ -173,19 +173,11 @@ export const NAV_LINKS = [
 ] as const;
 
 export const LEGAL_LINKS = [
-  { label: 'Legal center', href: '/privacy' },
+  { label: 'App legal center', href: '/privacy' },
   { label: 'Website privacy & KVKK', href: '/website-privacy' },
   { label: 'Website terms', href: '/terms' },
   { label: 'Legal notice / Künye', href: '/legal-notice' },
   { label: 'Cookie notice', href: '/cookies' },
-  { label: 'VitaCase legal hub', href: '/legal/vitacase' },
-  { label: 'VitaCase privacy', href: '/privacy/vitacase' },
-  { label: 'VitaCase KVKK (TR)', href: '/kvkk/vitacase' },
-  { label: 'Meowoirs privacy', href: '/privacy/meowoirs' },
-  { label: 'Meowoirs GDPR', href: '/gdpr/meowoirs' },
-  { label: 'Meowoirs KVKK (TR)', href: '/kvkk/meowoirs' },
-  { label: 'Meowoirs terms', href: '/terms/meowoirs' },
-  { label: 'Meowoirs disclaimer', href: '/disclaimer/meowoirs' },
   { label: 'Data deletion', href: '/delete-account' },
   { label: 'Support', href: '/support' },
 ] as const;
