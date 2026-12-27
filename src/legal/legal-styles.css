@@ -157,7 +157,7 @@ a {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  background: url('/assets/logo-x-mark.png') center / contain no-repeat;
+  background: url('/assets/logo-icon-sm.webp') center / contain no-repeat;
 }
 
 .brand-wordmark-img {

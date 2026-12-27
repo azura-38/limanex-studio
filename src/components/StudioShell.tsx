@@ -23,11 +23,14 @@ interface StudioShellProps {
 }
 
 function LimanexWordmark({ mode, height = 18 }: { mode: 'light' | 'dark'; height?: number }) {
-  const src = mode === 'dark' ? '/assets/logo-wordmark-dark.png' : '/assets/logo-wordmark-light.png';
+  const src =
+    mode === 'dark' ? '/assets/logo-wordmark-dark-nav.webp' : '/assets/logo-wordmark-light-nav.webp';
+  const width = Math.round(height * (1200 / 209));
   return (
     <img
       src={src}
       alt="LIMANEX"
+      width={width}
       height={height}
       style={{
         display: 'block',

@@ -24,8 +24,12 @@
 ## Key Site Routes
 
 - Applications: https://limanexstudio.com/apps
+- About: https://limanexstudio.com/about
 - Support & FAQ: https://limanexstudio.com/support
 - Legal Center: https://limanexstudio.com/privacy
+- Website Privacy & KVKK (EN / TR): https://limanexstudio.com/website-privacy
+- Website Terms of Use: https://limanexstudio.com/terms
+- Legal Notice / Künye: https://limanexstudio.com/legal-notice
 - Cookie & Website Notice: https://limanexstudio.com/cookies
 - Press & Brand Kit: https://limanexstudio.com/press
 - Contact: https://limanexstudio.com/contact

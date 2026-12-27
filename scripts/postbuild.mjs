@@ -111,6 +111,8 @@ const requiredOutputs = [
   'assets/logo-x-mark.png',
   'assets/logo-wordmark-light.png',
   'assets/logo-wordmark-dark.png',
+  'assets/logo-wordmark-light-nav.webp',
+  'assets/logo-wordmark-dark-nav.webp',
   'og-image.png',
   'favicon.ico',
   'favicon.svg',

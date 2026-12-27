@@ -100,7 +100,8 @@ export function WebsitePrivacyPage() {
                             <strong>Elektronik İletişim:</strong>{' '}
                             <Link href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</Link>.{' '}
                             <strong>Resmî Yazılı Tebligat Adresi:</strong>{' '}
-                            <em>[Resmî Yazılı Tebligat Adresi — Yayıncı Onayı Bekleniyor]</em>.
+                            Doğrulanmış talep üzerine paylaşılır (bireysel geliştirici statüsü; resmî
+                            başvuru usulü hukuki değerlendirme kapsamındadır).
                           </Text>
                         </VStack>
                       </Card>
@@ -195,8 +196,8 @@ export function WebsitePrivacyPage() {
                           operating under the <strong>LIMANEX</strong> brand/studio name (no registered
                           company or corporate entity at this time), Republic of Türkiye. Email:{' '}
                           <Link href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</Link>. Written
-                          notification address:{' '}
-                          <em>[Official Written Notification Address — Pending Owner Confirmation]</em>.
+                          notification address: Shared upon verified request (independent individual
+                          developer status; formal mailing requirements under legal review).
                         </Text>
                       </VStack>
 

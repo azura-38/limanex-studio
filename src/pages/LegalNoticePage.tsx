@@ -54,12 +54,13 @@ export function LegalNoticePage() {
                       <strong>Country:</strong> Republic of Türkiye
                     </Text>
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                      <strong>Written Notification Address:</strong>{' '}
-                      <em>[Official Written Notification Address — Pending Owner Confirmation]</em>
+                      <strong>Written Notification Address:</strong> Shared upon verified request
+                      (independent individual developer status; formal mailing requirements under
+                      legal review)
                     </Text>
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                      <strong>Tax No / MERSİS / KEP:</strong>{' '}
-                      <em>[Pending Owner Confirmation — not applicable unless registered]</em>
+                      <strong>Tax No / MERSİS / KEP:</strong> Not currently published (no registered
+                      company or corporate KEP address at this time)
                     </Text>
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
                       <strong>General Contact:</strong>{' '}
@@ -95,12 +96,13 @@ export function LegalNoticePage() {
                       <strong>Ülke:</strong> Türkiye Cumhuriyeti
                     </Text>
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                      <strong>Resmî Yazılı Tebligat Adresi:</strong>{' '}
-                      <em>[Resmî Yazılı Tebligat Adresi — Yayıncı Onayı Bekleniyor]</em>
+                      <strong>Resmî Yazılı Tebligat Adresi:</strong> Doğrulanmış talep üzerine
+                      paylaşılır (bireysel geliştirici statüsü; resmî başvuru usulü hukuki
+                      değerlendirme kapsamındadır)
                     </Text>
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                      <strong>Vergi No / MERSİS / KEP:</strong>{' '}
-                      <em>[Yayıncı Onayı Bekleniyor — kayıtlı şirket/mükellefiyet yoksa uygulanmaz]</em>
+                      <strong>Vergi No / MERSİS / KEP:</strong> Kayıtlı şirket veya kurumsal KEP
+                      adresi şu aşamada bulunmamaktadır (bireysel geliştirici statüsü)
                     </Text>
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
                       <strong>Elektronik İletişim:</strong>{' '}
