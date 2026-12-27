@@ -72,6 +72,37 @@ export function PressPage() {
               <Card padding={6} elevation="low">
                 <VStack gap={4}>
                   <Heading level={2}>Brand mark &amp; icons</Heading>
+                  <VStack gap={3}>
+                    <div
+                      style={{
+                        borderRadius: 12,
+                        border: '1px solid var(--color-border)',
+                        backgroundColor: '#FFFFFF',
+                        padding: '18px 20px',
+                      }}
+                    >
+                      <img
+                        src="/assets/logo-wordmark-light.png"
+                        alt="LIMANEX official wordmark (light background)"
+                        style={{ display: 'block', width: '100%', maxWidth: 320, height: 'auto' }}
+                      />
+                    </div>
+                    <div
+                      style={{
+                        borderRadius: 12,
+                        border: '1px solid var(--color-border)',
+                        backgroundColor: '#14171F',
+                        padding: '18px 20px',
+                      }}
+                    >
+                      <img
+                        src="/assets/logo-wordmark-dark.png"
+                        alt="LIMANEX official wordmark (dark background)"
+                        style={{ display: 'block', width: '100%', maxWidth: 320, height: 'auto' }}
+                      />
+                    </div>
+                  </VStack>
+
                   <HStack gap={4} vAlign="center" wrap="wrap">
                     <div
                       style={{
@@ -82,26 +113,38 @@ export function PressPage() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        padding: 15,
+                        padding: 13,
                       }}
                     >
                       <img
                         src="/assets/logo-x-mark.png"
-                        alt="Limanex interwoven X emblem"
-                        width={42}
-                        height={42}
-                        style={{ display: 'block', width: '100%', height: '100%' }}
+                        alt="Limanex interwoven blue X emblem"
+                        width={46}
+                        height={46}
+                        style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }}
                       />
                     </div>
                     <VStack gap={1}>
-                      <Text type="label" weight="semibold">Interwoven X Emblem</Text>
+                      <Text type="label" weight="semibold">Official Wordmark &amp; Interwoven X Emblem</Text>
                       <Text type="supporting" color="secondary">
-                        Transparent PNG (256×256) and 512×512 app icon tile.
+                        Transparent PNG wordmarks (light &amp; dark), blue gradient X mark (512×512), and app icon tile.
                       </Text>
                     </VStack>
                   </HStack>
 
                   <HStack gap={4} wrap="wrap">
+                    <Link href="/assets/logo-wordmark-light.png" download="limanex-wordmark-light.png" weight="medium">
+                      <HStack gap={1.5} vAlign="center" as="span">
+                        <Download size={14} aria-hidden="true" />
+                        <span>Wordmark (Light PNG)</span>
+                      </HStack>
+                    </Link>
+                    <Link href="/assets/logo-wordmark-dark.png" download="limanex-wordmark-dark.png" weight="medium">
+                      <HStack gap={1.5} vAlign="center" as="span">
+                        <Download size={14} aria-hidden="true" />
+                        <span>Wordmark (Dark PNG)</span>
+                      </HStack>
+                    </Link>
                     <Link href="/assets/logo-x-mark.png" download="limanex-x-mark.png" weight="medium">
                       <HStack gap={1.5} vAlign="center" as="span">
                         <Download size={14} aria-hidden="true" />

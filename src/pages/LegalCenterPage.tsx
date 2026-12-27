@@ -6,7 +6,7 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { HStack } from '@astryxdesign/core/HStack';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronRight, Download } from 'lucide-react';
 import { StudioShell } from '../components/StudioShell';
 
 export function LegalCenterPage() {
@@ -48,17 +48,37 @@ export function LegalCenterPage() {
                           </Text>
                         </VStack>
                       </HStack>
-                      <Badge variant="neutral" label="v1.1.7-2026-10" />
+                      <Badge variant="neutral" label="v1.2.1-2026-12" />
                     </HStack>
 
                     <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                      Encrypted medical PDF and report storage, medication reminders, and saved
-                      doctor contacts — governed by one unified master legal document.
+                      Encrypted medical vault, medication reminders, family profiles, and local A4
+                      PDF reports — backed by Privacy-by-Default controls.
                     </Text>
 
                     <VStack gap={2}>
+                      <a href="/legal/vitacase" className="legal-doc-link-row">
+                        <span>VitaCase Legal Hub</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </a>
                       <a href="/privacy/vitacase" className="legal-doc-link-row">
-                        <span>VitaCase Terms and Privacy (Unified Master)</span>
+                        <span>VitaCase Privacy Policy</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </a>
+                      <a href="/gdpr/vitacase" className="legal-doc-link-row">
+                        <span>VitaCase GDPR Privacy Notice (EU / EEA / UK)</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </a>
+                      <a href="/kvkk/vitacase" className="legal-doc-link-row">
+                        <span>VitaCase KVKK Aydınlatma Metni (Türkiye · TR)</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </a>
+                      <a href="/terms/vitacase" className="legal-doc-link-row">
+                        <span>VitaCase Terms of Service</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </a>
+                      <a href="/disclaimer/vitacase" className="legal-doc-link-row">
+                        <span>VitaCase Medical &amp; Legal Disclaimer</span>
                         <ChevronRight size={16} aria-hidden="true" />
                       </a>
                       <a href="/delete-account" className="legal-doc-link-row">
@@ -66,13 +86,41 @@ export function LegalCenterPage() {
                         <ChevronRight size={16} aria-hidden="true" />
                       </a>
                     </VStack>
+
+                    <VStack gap={1.5}>
+                      <Text type="label" weight="semibold" color="secondary">
+                        Download official PDFs (verbatim)
+                      </Text>
+                      <HStack gap={3} wrap="wrap">
+                        <a href="/legal-pdfs/VitaCase-Privacy-Policy-EN-v1.2.1.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>Privacy (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/VitaCase-Terms-of-Service-EN-v1.2.1.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>Terms (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/VitaCase-Medical-Legal-Disclaimer-EN-v1.2.1.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>Disclaimer (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/VitaCase-GDPR-Privacy-Notice-EN-v1.2.1.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>GDPR (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/VitaCase-KVKK-Aydinlatma-Metni-TR-v1.2.1.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>KVKK (TR PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                      </HStack>
+                    </VStack>
                   </VStack>
 
                   <HStack hAlign="start">
                     <Button
-                      label="Open terms and privacy"
+                      label="Open VitaCase legal hub"
                       variant="primary"
-                      href="/privacy/vitacase"
+                      href="/legal/vitacase"
                       endContent={<ArrowRight size={16} />}
                     />
                   </HStack>
@@ -128,6 +176,34 @@ export function LegalCenterPage() {
                         <ChevronRight size={16} aria-hidden="true" />
                       </a>
                     </VStack>
+
+                    <VStack gap={1.5}>
+                      <Text type="label" weight="semibold" color="secondary">
+                        Download official PDFs (verbatim)
+                      </Text>
+                      <HStack gap={3} wrap="wrap">
+                        <a href="/legal-pdfs/Meowoirs-Privacy-Policy-EN-v1.2.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>Privacy (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/Meowoirs-Terms-of-Service-EN-v1.2.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>Terms (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/Meowoirs-Veterinary-Disclaimer-EN-v1.2.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>Disclaimer (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/Meowoirs-GDPR-Privacy-Notice-EN-v1.2.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>GDPR (EN PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                        <a href="/legal-pdfs/Meowoirs-KVKK-Aydinlatma-Metni-TR-v1.2.pdf" download className="legal-doc-link-row" style={{ flex: '1 1 180px', padding: '8px 10px', fontSize: '0.8125rem' }}>
+                          <span>KVKK (TR PDF)</span>
+                          <Download size={14} aria-hidden="true" />
+                        </a>
+                      </HStack>
+                    </VStack>
                   </VStack>
 
                   <HStack hAlign="start">
@@ -141,6 +217,34 @@ export function LegalCenterPage() {
                 </VStack>
               </Card>
             </div>
+
+            <Card padding={6} elevation="none">
+              <VStack gap={4}>
+                <Heading level={2}>Website legal documents (limanexstudio.com)</Heading>
+                <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
+                  Policies governing this website itself — separate from VitaCase and Meowoirs
+                  mobile application documents.
+                </Text>
+                <div className="two-col-grid">
+                  <a href="/website-privacy" className="legal-doc-link-row">
+                    <span>Website Privacy Policy &amp; KVKK Aydınlatma (EN / TR)</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/terms" className="legal-doc-link-row">
+                    <span>Website Terms of Use</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/legal-notice" className="legal-doc-link-row">
+                    <span>Legal Notice &amp; Künye (Imprint)</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/cookies" className="legal-doc-link-row">
+                    <span>Cookie &amp; Storage Notice</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </VStack>
+            </Card>
           </VStack>
         </div>
       </section>

@@ -10,6 +10,7 @@ import {
   ArrowRight,
   ChevronRight,
   Clock,
+  Download,
   ExternalLink,
   FileText,
   Lock,
@@ -253,6 +254,14 @@ export function VitaCasePage() {
                   <a href="/delete-account" className="legal-doc-link-row">
                     <span>Data Deletion Instructions</span>
                     <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/legal-pdfs/VitaCase-Privacy-Policy-EN-v1.2.1.pdf" download className="legal-doc-link-row">
+                    <span>Download Privacy Policy (PDF)</span>
+                    <Download size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/legal-pdfs/VitaCase-KVKK-Aydinlatma-Metni-TR-v1.2.1.pdf" download className="legal-doc-link-row">
+                    <span>Download KVKK Notice (TR PDF)</span>
+                    <Download size={16} aria-hidden="true" />
                   </a>
                 </VStack>
               </VStack>

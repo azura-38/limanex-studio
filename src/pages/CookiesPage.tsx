@@ -50,6 +50,15 @@ export function CookiesPage() {
                     <Link href="/privacy" color="secondary" type="supporting">
                       App Legal Center
                     </Link>
+                    <Link href="/website-privacy" color="secondary" type="supporting">
+                      Website privacy &amp; KVKK
+                    </Link>
+                    <Link href="/terms" color="secondary" type="supporting">
+                      Website terms
+                    </Link>
+                    <Link href="/legal-notice" color="secondary" type="supporting">
+                      Legal notice / Künye
+                    </Link>
                     <Link href="/support" color="secondary" type="supporting">
                       Support &amp; FAQ
                     </Link>
@@ -71,7 +80,8 @@ export function CookiesPage() {
                     </p>
                     <HStack gap={2} wrap="wrap">
                       <Badge variant="success" label="Zero tracking cookies" />
-                      <Badge variant="neutral" label="Last updated: December 4, 2026" />
+                      <Badge variant="success" label="Self-hosted fonts" />
+                      <Badge variant="neutral" label="Last updated: December 28, 2026" />
                     </HStack>
                   </VStack>
 
@@ -119,9 +129,13 @@ export function CookiesPage() {
                       <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
                         Static pages are served via Vercel edge hosting, which may record standard
                         short-lived HTTP access metadata (such as IP address and user agent) for
-                        DDoS protection and delivery reliability. Display typography (Bricolage
-                        Grotesque and JetBrains Mono) loads from Google Fonts stylesheets; body
-                        typography (Figtree) is self-hosted inside the site bundle.
+                        DDoS protection and delivery reliability. All typography used across this
+                        website and its legal documents (<Text type="code">Bricolage Grotesque</Text>,{' '}
+                        <Text type="code">Figtree</Text>, <Text type="code">JetBrains Mono</Text>,{' '}
+                        <Text type="code">Instrument Sans</Text>, and{' '}
+                        <Text type="code">IBM Plex Mono</Text>) is self-hosted locally under{' '}
+                        <Text type="code">/assets/fonts/</Text>. No requests are made to external
+                        Google Fonts CDN servers.
                       </Text>
                     </VStack>
                   </section>
@@ -130,15 +144,19 @@ export function CookiesPage() {
                     <VStack gap={2}>
                       <Heading level={2}>4. Contact form and email inquiries</Heading>
                       <Text type="body" color="secondary" as="p" style={{ margin: 0 }}>
-                        The form on <Link href="/contact">/contact</Link> prepares a{' '}
-                        <Text type="code">mailto:</Text> draft directly in your browser without
-                        submitting form data to a website database. Any email you choose to send to{' '}
-                        <Link href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</Link> is used solely
-                        to respond to your support, legal, or partnership request.
+                        Submitting the form on <Link href="/contact">/contact</Link> sends your name,
+                        email address, and message to our serverless endpoint (
+                        <Text type="code">/api/contact</Text>) solely to respond to your inquiry — we
+                        do not store messages in a website database. When no email provider is
+                        configured on the hosting environment, the page gracefully falls back to a
+                        client-side <Text type="code">mailto:</Text> draft addressed to{' '}
+                        <Link href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</Link>.
                       </Text>
                       <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
-                        For privacy policies governing our Android applications, visit the{' '}
-                        <Link href="/privacy">Legal Center</Link>.
+                        Read our full{' '}
+                        <Link href="/website-privacy">Website Privacy Policy &amp; KVKK Notice</Link>{' '}
+                        or visit the <Link href="/privacy">Legal Center</Link> for our Android
+                        applications.
                       </Text>
                     </VStack>
                   </section>

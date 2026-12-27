@@ -21,18 +21,21 @@ function copyDirRecursive(srcDir, destDir) {
   }
 }
 
-// 1. Copy self-hosted media assets into dist/assets/
+// 1. Copy self-hosted media assets (incl. self-hosted fonts & official logos) into dist/assets/
 copyDirRecursive(path.join(root, 'assets'), path.join(distDir, 'assets'));
 
-// 2. Copy the 8 verbatim legal HTML pages untouched
+// 2. Copy the 11 verbatim legal HTML pages untouched
 const verbatimLegalFiles = [
+  'legal/vitacase.html',
   'privacy/vitacase.html',
   'privacy/meowoirs.html',
   'terms/vitacase.html',
   'terms/meowoirs.html',
   'disclaimer/vitacase.html',
   'disclaimer/meowoirs.html',
+  'kvkk/vitacase.html',
   'kvkk/meowoirs.html',
+  'gdpr/vitacase.html',
   'gdpr/meowoirs.html',
 ];
 
@@ -60,13 +63,30 @@ if (fs.existsSync(wellKnownSrc)) {
 }
 
 // 4. Verify all required production files exist
+const legalPdfs = [
+  'legal-pdfs/VitaCase-Privacy-Policy-EN-v1.2.1.pdf',
+  'legal-pdfs/VitaCase-Terms-of-Service-EN-v1.2.1.pdf',
+  'legal-pdfs/VitaCase-Medical-Legal-Disclaimer-EN-v1.2.1.pdf',
+  'legal-pdfs/VitaCase-GDPR-Privacy-Notice-EN-v1.2.1.pdf',
+  'legal-pdfs/VitaCase-KVKK-Aydinlatma-Metni-TR-v1.2.1.pdf',
+  'legal-pdfs/Meowoirs-Privacy-Policy-EN-v1.2.pdf',
+  'legal-pdfs/Meowoirs-Terms-of-Service-EN-v1.2.pdf',
+  'legal-pdfs/Meowoirs-Veterinary-Disclaimer-EN-v1.2.pdf',
+  'legal-pdfs/Meowoirs-GDPR-Privacy-Notice-EN-v1.2.pdf',
+  'legal-pdfs/Meowoirs-KVKK-Aydinlatma-Metni-TR-v1.2.pdf',
+];
+
 const requiredOutputs = [
   'index.html',
   '404.html',
   'apps.html',
   'games.html',
   'ai.html',
+  'about.html',
   'contact.html',
+  'website-privacy.html',
+  'terms.html',
+  'legal-notice.html',
   'support.html',
   'press.html',
   'cookies.html',
@@ -75,6 +95,7 @@ const requiredOutputs = [
   'apps/meowoirs.html',
   'privacy/index.html',
   ...verbatimLegalFiles,
+  ...legalPdfs,
   'styles.css',
   'main.js',
   'app-ads.txt',
@@ -83,12 +104,18 @@ const requiredOutputs = [
   'sitemap.xml',
   'llms.txt',
   '.well-known/security.txt',
+  'assets/fonts/fonts.css',
   'assets/meowoirs-main-video.mp4',
   'assets/vitacase-icon.webp',
   'assets/meowoirs-icon.webp',
   'assets/logo-x-mark.png',
+  'assets/logo-wordmark-light.png',
+  'assets/logo-wordmark-dark.png',
   'og-image.png',
   'favicon.ico',
+  'favicon.svg',
+  'apple-touch-icon.png',
+  'manifest.webmanifest',
 ];
 
 const missing = requiredOutputs.filter(
@@ -97,6 +124,47 @@ const missing = requiredOutputs.filter(
 
 if (missing.length > 0) {
   throw new Error(`Postbuild verification failed. Missing in dist/: ${missing.join(', ')}`);
+}
+
+// Verify all PDFs start with %PDF-
+for (const rel of legalPdfs) {
+  const bytes = fs.readFileSync(path.join(distDir, ...rel.split('/')));
+  if (bytes.subarray(0, 5).toString('ascii') !== '%PDF-') {
+    throw new Error(`Invalid PDF header in dist/${rel}`);
+  }
+}
+
+// Verify self-hosted fonts are valid wOF2 and ZERO Google Fonts CDN refs exist in dist/
+const distFontsDir = path.join(distDir, 'assets', 'fonts');
+const woff2Files = fs.readdirSync(distFontsDir).filter((f) => f.endsWith('.woff2'));
+if (woff2Files.length < 10) {
+  throw new Error(`Expected self-hosted .woff2 files in dist/assets/fonts/, found ${woff2Files.length}`);
+}
+for (const fn of woff2Files) {
+  const header = fs.readFileSync(path.join(distFontsDir, fn)).subarray(0, 4).toString('ascii');
+  if (header !== 'wOF2') {
+    throw new Error(`Invalid WOFF2 file in dist/assets/fonts/${fn}`);
+  }
+}
+
+function scanForGoogleFonts(dir) {
+  const hits = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fp = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      hits.push(...scanForGoogleFonts(fp));
+    } else if (/\.(html|css|js|mjs)$/i.test(entry.name)) {
+      const content = fs.readFileSync(fp, 'utf8');
+      if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(content)) {
+        hits.push(path.relative(distDir, fp));
+      }
+    }
+  }
+  return hits;
+}
+const gfontHits = scanForGoogleFonts(distDir);
+if (gfontHits.length > 0) {
+  throw new Error(`External Google Fonts CDN reference found in dist/: ${gfontHits.join(', ')}`);
 }
 
 // 5. Automated validation of Meowoirs legal pages, sitemap coverage, internal routes, and responsive tables
@@ -166,7 +234,7 @@ for (const route of meowoirsLegalRoutes) {
   }
 }
 
-for (const tablePage of ['kvkk/meowoirs.html', 'gdpr/meowoirs.html']) {
+for (const tablePage of ['kvkk/meowoirs.html', 'gdpr/meowoirs.html', 'kvkk/vitacase.html', 'gdpr/vitacase.html']) {
   const html = fs.readFileSync(path.join(distDir, ...tablePage.split('/')), 'utf8');
   if (!html.includes('class="legal-table"')) {
     throw new Error(`Expected responsive .legal-table in dist/${tablePage}`);
@@ -177,4 +245,6 @@ for (const tablePage of ['kvkk/meowoirs.html', 'gdpr/meowoirs.html']) {
   }
 }
 
-console.log(`Postbuild verified ${requiredOutputs.length} required outputs and Meowoirs legal checks in dist/.`);
+console.log(
+  `Postbuild verified ${requiredOutputs.length} required outputs, ${woff2Files.length} self-hosted WOFF2 fonts, ${legalPdfs.length} legal PDFs, zero Google Fonts CDN refs, and legal checks in dist/.`,
+);

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('/assets/fonts/fonts.css');
 
 :root {
   --bg: #F7F6F2;
@@ -154,12 +154,34 @@ a {
 
 .brand-mark {
   display: inline-block;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
-  background-color: var(--ink);
-  -webkit-mask: url('/assets/logo-x-mark.png') center / contain no-repeat;
-  mask: url('/assets/logo-x-mark.png') center / contain no-repeat;
+  background: url('/assets/logo-x-mark.png') center / contain no-repeat;
+}
+
+.brand-wordmark-img {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.brand-wordmark-dark {
+  display: none;
+}
+
+[data-theme='dark'] .brand-wordmark-light {
+  display: none;
+}
+
+[data-theme='dark'] .brand-wordmark-dark {
+  display: block;
+}
+
+.footer-trademark {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
 }
 
 .nav-links {

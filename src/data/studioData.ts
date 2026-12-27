@@ -1,6 +1,13 @@
-export const STUDIO_EMAIL = 'limanexsoftware@outlook.com';
+const envContactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim();
+const envPrivacyEmail = import.meta.env.VITE_PRIVACY_EMAIL?.trim();
+
+// Active canonical fallback stays limanexsoftware@outlook.com until domain mailboxes are verified.
+export const STUDIO_EMAIL = envContactEmail || 'limanexsoftware@outlook.com';
+export const PRIVACY_EMAIL = envPrivacyEmail || STUDIO_EMAIL;
 export const VITACASE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.limanex.vitacase';
 export const MEOWOIRS_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.limanex.meowoirs';
+export const PLAY_TRADEMARK_NOTICE =
+  'Google Play and the Google Play logo are trademarks of Google LLC.';
 
 export interface VaultDocument {
   id: string;
@@ -167,13 +174,18 @@ export const NAV_LINKS = [
 
 export const LEGAL_LINKS = [
   { label: 'Legal center', href: '/privacy' },
+  { label: 'Website privacy & KVKK', href: '/website-privacy' },
+  { label: 'Website terms', href: '/terms' },
+  { label: 'Legal notice / Künye', href: '/legal-notice' },
   { label: 'Cookie notice', href: '/cookies' },
+  { label: 'VitaCase legal hub', href: '/legal/vitacase' },
+  { label: 'VitaCase privacy', href: '/privacy/vitacase' },
+  { label: 'VitaCase KVKK (TR)', href: '/kvkk/vitacase' },
   { label: 'Meowoirs privacy', href: '/privacy/meowoirs' },
   { label: 'Meowoirs GDPR', href: '/gdpr/meowoirs' },
   { label: 'Meowoirs KVKK (TR)', href: '/kvkk/meowoirs' },
   { label: 'Meowoirs terms', href: '/terms/meowoirs' },
   { label: 'Meowoirs disclaimer', href: '/disclaimer/meowoirs' },
-  { label: 'VitaCase terms and privacy', href: '/privacy/vitacase' },
   { label: 'Data deletion', href: '/delete-account' },
   { label: 'Support', href: '/support' },
 ] as const;

@@ -7,14 +7,13 @@ import { IconButton } from '@astryxdesign/core/IconButton';
 import { Drawer } from '@astryxdesign/core/Drawer';
 import { VStack } from '@astryxdesign/core/VStack';
 import { HStack } from '@astryxdesign/core/HStack';
-import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { Link } from '@astryxdesign/core/Link';
 import { Divider } from '@astryxdesign/core/Divider';
 import { ArrowRight, Mail, Menu, Moon, Sun, X } from 'lucide-react';
 import { themes, defaultThemeSlug } from '../astryx-themes';
 import { useThemeMode } from '../lib/themeMode';
-import { LEGAL_LINKS, NAV_LINKS, STUDIO_EMAIL } from '../data/studioData';
+import { LEGAL_LINKS, NAV_LINKS, PLAY_TRADEMARK_NOTICE, STUDIO_EMAIL } from '../data/studioData';
 
 export type NavRouteKey = '/' | '/apps' | '/games' | '/ai' | '/privacy';
 
@@ -23,18 +22,17 @@ interface StudioShellProps {
   children: ReactNode;
 }
 
-function LimanexMark() {
+function LimanexWordmark({ mode, height = 18 }: { mode: 'light' | 'dark'; height?: number }) {
+  const src = mode === 'dark' ? '/assets/logo-wordmark-dark.png' : '/assets/logo-wordmark-light.png';
   return (
-    <span
-      aria-hidden="true"
+    <img
+      src={src}
+      alt="LIMANEX"
+      height={height}
       style={{
-        display: 'inline-block',
-        width: 22,
-        height: 22,
-        flexShrink: 0,
-        backgroundColor: 'var(--color-text-primary)',
-        WebkitMask: 'url("/assets/logo-x-mark.png") center / contain no-repeat',
-        mask: 'url("/assets/logo-x-mark.png") center / contain no-repeat',
+        display: 'block',
+        height,
+        width: 'auto',
       }}
     />
   );
@@ -56,8 +54,8 @@ export function StudioShell({ activeNav, children }: StudioShellProps) {
             label="Main navigation"
             heading={
               <TopNavHeading
-                logo={<LimanexMark />}
-                heading="Limanex"
+                logo={<LimanexWordmark mode={mode} height={19} />}
+                heading=""
                 headingHref="/"
               />
             }
@@ -117,8 +115,7 @@ export function StudioShell({ activeNav, children }: StudioShellProps) {
         <VStack gap={5} padding={4}>
           <HStack hAlign="between" vAlign="center">
             <HStack gap={2} vAlign="center">
-              <LimanexMark />
-              <Heading level={2}>Limanex Studio</Heading>
+              <LimanexWordmark mode={mode} height={17} />
             </HStack>
             <IconButton
               label="Close navigation menu"
@@ -177,10 +174,7 @@ export function StudioShell({ activeNav, children }: StudioShellProps) {
             <div className="footer-cols">
               <VStack gap={3} hAlign="start">
                 <HStack gap={2} vAlign="center">
-                  <LimanexMark />
-                  <Text type="large" weight="semibold">
-                    Limanex Studio
-                  </Text>
+                  <LimanexWordmark mode={mode} height={18} />
                 </HStack>
                 <Text type="supporting" color="secondary" as="p" style={{ maxWidth: '38ch' }}>
                   Independent software studio building offline-first mobile apps and tactile spatial games.
@@ -205,6 +199,11 @@ export function StudioShell({ activeNav, children }: StudioShellProps) {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <Link href="/about" color="secondary" type="supporting">
+                      About
+                    </Link>
+                  </li>
                   <li>
                     <Link href="/press" color="secondary" type="supporting">
                       Press kit
@@ -236,14 +235,19 @@ export function StudioShell({ activeNav, children }: StudioShellProps) {
 
             <Divider />
 
-            <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
-              <Text type="supporting" color="secondary">
-                © 2026 Limanex Studio
+            <VStack gap={2}>
+              <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
+                <Text type="supporting" color="secondary">
+                  © 2026 Limanex Studio
+                </Text>
+                <Text type="supporting" color="secondary">
+                  Private, on-device software
+                </Text>
+              </HStack>
+              <Text type="supporting" color="secondary" size="sm">
+                {PLAY_TRADEMARK_NOTICE}
               </Text>
-              <Text type="supporting" color="secondary">
-                Private, on-device software
-              </Text>
-            </HStack>
+            </VStack>
           </VStack>
         </div>
       </footer>

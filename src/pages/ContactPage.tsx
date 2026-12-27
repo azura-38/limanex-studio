@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { Banner } from '@astryxdesign/core/Banner';
 import { BreadcrumbItem, Breadcrumbs } from '@astryxdesign/core/Breadcrumbs';
 import { Button } from '@astryxdesign/core/Button';
@@ -14,13 +14,27 @@ import { ArrowRight, Check, Copy, Mail } from 'lucide-react';
 import { StudioShell } from '../components/StudioShell';
 import { STUDIO_EMAIL } from '../data/studioData';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [companyWebsite, setCompanyWebsite] = useState('');
+  const formStartedAtRef = useRef<number>(Date.now());
   const [copied, setCopied] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [mailtoUrl, setMailtoUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const buildMailtoUrl = (trimmedName: string, trimmedEmail: string, trimmedMessage: string) => {
+    const subject = encodeURIComponent(`Limanex Studio Inquiry — ${trimmedName}`);
+    const body = encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`,
+    );
+    return `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -40,25 +54,81 @@ export function ContactPage() {
     window.setTimeout(() => setCopied(false), 2200);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
 
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setErrorMsg('Please fill out your name, email address, and message before sending.');
-      setMailtoUrl(null);
+    setSuccessMsg(null);
+    setMailtoUrl(null);
+
+    if (trimmedName.length < 2) {
+      setErrorMsg('Please enter your full name (at least 2 characters).');
       return;
     }
 
-    const subject = encodeURIComponent(`Limanex Studio Inquiry — ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`,
-    );
-    const nextUrl = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
+    if (!EMAIL_RE.test(trimmedEmail)) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+
+    if (trimmedMessage.length < 10) {
+      setErrorMsg('Please write a message of at least 10 characters.');
+      return;
+    }
+
     setErrorMsg(null);
-    setMailtoUrl(nextUrl);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          companyWebsite,
+          formStartedAt: formStartedAtRef.current,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; code?: string; error?: string; message?: string }
+        | null;
+
+      if (response.ok && data?.ok) {
+        setSuccessMsg(data.message ?? 'Your message has been sent. Thank you for reaching out.');
+        setName('');
+        setEmail('');
+        setMessage('');
+        setCompanyWebsite('');
+        formStartedAtRef.current = Date.now();
+        return;
+      }
+
+      if (response.status === 503 || response.status === 404 || data?.code === 'PROVIDER_NOT_CONFIGURED') {
+        setMailtoUrl(buildMailtoUrl(trimmedName, trimmedEmail, trimmedMessage));
+        setErrorMsg(
+          'Direct server email delivery is not configured yet in this environment. You can send your inquiry directly using your email app below.',
+        );
+        return;
+      }
+
+      setErrorMsg(
+        data?.error ??
+          `We could not send your message right now. Please try again or email ${STUDIO_EMAIL} directly.`,
+      );
+      setMailtoUrl(buildMailtoUrl(trimmedName, trimmedEmail, trimmedMessage));
+    } catch {
+      setErrorMsg(
+        `Network error while submitting your message. You can send it directly via your email app to ${STUDIO_EMAIL}.`,
+      );
+      setMailtoUrl(buildMailtoUrl(trimmedName, trimmedEmail, trimmedMessage));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -109,35 +179,60 @@ export function ContactPage() {
               </VStack>
 
               <Card padding={6} elevation="low">
-                <form onSubmit={handleSubmit} noValidate>
+                <form onSubmit={(e) => void handleSubmit(e)} noValidate>
                   <VStack gap={4}>
                     <Heading level={2}>Send a message</Heading>
 
                     {errorMsg && (
                       <Banner
                         status="error"
-                        title="Incomplete message"
+                        title={mailtoUrl ? 'Use email fallback' : 'Unable to send'}
                         description={errorMsg}
+                        collapsible={false}
+                        endContent={
+                          mailtoUrl ? (
+                            <Button
+                              label="Open in email app"
+                              variant="secondary"
+                              size="sm"
+                              href={mailtoUrl}
+                            />
+                          ) : undefined
+                        }
+                      />
+                    )}
+
+                    {successMsg && (
+                      <Banner
+                        status="success"
+                        title="Message sent"
+                        description={successMsg}
                         collapsible={false}
                       />
                     )}
 
-                    {mailtoUrl && (
-                      <Banner
-                        status="success"
-                        title="Email draft ready"
-                        description={`Open your email app to send this message to ${STUDIO_EMAIL}, or copy our address on the left.`}
-                        collapsible={false}
-                        endContent={
-                          <Button
-                            label="Open in email app"
-                            variant="secondary"
-                            size="sm"
-                            href={mailtoUrl}
-                          />
-                        }
+                    {/* Honeypot spam protection field — hidden from humans & screen readers */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        left: '-10000px',
+                        width: 1,
+                        height: 1,
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <label htmlFor="company-website">Company website</label>
+                      <input
+                        id="company-website"
+                        name="companyWebsite"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={companyWebsite}
+                        onChange={(e) => setCompanyWebsite(e.target.value)}
                       />
-                    )}
+                    </div>
 
                     <TextInput
                       label="Name"
@@ -165,12 +260,22 @@ export function ContactPage() {
                       isRequired
                     />
 
+                    <Text type="supporting" color="secondary" as="p" style={{ margin: 0 }}>
+                      Your contact details are used solely to respond to your inquiry. Read our{' '}
+                      <Link href="/website-privacy#en-privacy">Website Privacy Policy</Link> ·{' '}
+                      <Link href="/website-privacy#tr-kvkk">
+                        KVKK Aydınlatma Metni (TR)
+                      </Link>
+                      .
+                    </Text>
+
                     <HStack hAlign="start">
                       <Button
                         type="submit"
-                        label="Send message"
+                        label={isSubmitting ? 'Sending...' : 'Send message'}
                         variant="primary"
                         size="lg"
+                        isDisabled={isSubmitting}
                         endContent={<ArrowRight size={16} />}
                       />
                     </HStack>

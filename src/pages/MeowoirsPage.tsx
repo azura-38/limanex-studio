@@ -12,6 +12,7 @@ import {
   BookOpen,
   ChevronRight,
   Database,
+  Download,
   ExternalLink,
   Heart,
   Image as ImageIcon,
@@ -275,6 +276,14 @@ export function MeowoirsPage() {
                   <a href="/disclaimer/meowoirs" className="legal-doc-link-row">
                     <span>Veterinary Disclaimer</span>
                     <ChevronRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/legal-pdfs/Meowoirs-Privacy-Policy-EN-v1.2.pdf" download className="legal-doc-link-row">
+                    <span>Download Privacy Policy (PDF)</span>
+                    <Download size={16} aria-hidden="true" />
+                  </a>
+                  <a href="/legal-pdfs/Meowoirs-KVKK-Aydinlatma-Metni-TR-v1.2.pdf" download className="legal-doc-link-row">
+                    <span>Download KVKK Notice (TR PDF)</span>
+                    <Download size={16} aria-hidden="true" />
                   </a>
                 </VStack>
               </VStack>

@@ -16,7 +16,7 @@
         { "key": "X-DNS-Prefetch-Control", "value": "on" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; media-src 'self'; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:"
         }
       ]
     },
@@ -53,12 +53,13 @@
   ],
   "rewrites": [
     { "source": "/legal", "destination": "/privacy/index.html" },
-    { "source": "/terms", "destination": "/terms/meowoirs.html" },
     { "source": "/privacy.html", "destination": "/privacy/meowoirs.html" },
-    { "source": "/terms.html", "destination": "/terms/meowoirs.html" },
+    { "source": "/apps/vitacase/legal", "destination": "/legal/vitacase.html" },
     { "source": "/apps/vitacase/privacy", "destination": "/privacy/vitacase.html" },
     { "source": "/apps/vitacase/terms", "destination": "/terms/vitacase.html" },
     { "source": "/apps/vitacase/disclaimer", "destination": "/disclaimer/vitacase.html" },
+    { "source": "/apps/vitacase/gdpr", "destination": "/gdpr/vitacase.html" },
+    { "source": "/apps/vitacase/kvkk", "destination": "/kvkk/vitacase.html" },
     { "source": "/apps/vitacase/delete-account", "destination": "/delete-account.html" },
     { "source": "/apps/meowoirs/privacy", "destination": "/privacy/meowoirs.html" },
     { "source": "/apps/meowoirs/terms", "destination": "/terms/meowoirs.html" },
